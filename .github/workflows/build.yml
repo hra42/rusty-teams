@@ -144,72 +144,20 @@ jobs:
           echo "arch=${{ steps.arch.outcome }} flatpak=${{ steps.flatpak.outcome }}"
           exit 1
 
-  windows:
-    name: Windows
-    runs-on: windows-latest
-    timeout-minutes: 90
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-        with:
-          toolchain: ${{ env.RUST_TOOLCHAIN }}
-
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          key: build
-          save-if: false
-
-      # After the toolchain: staging runs `cargo metadata`.
-      - uses: ./.github/actions/setup-windows
-
-      # fxc.exe comes from the Windows SDK, gpui-pre-windows finds it through the registry.
-      - name: Build
-        run: cargo build -p app --release --config "patch.crates-io.gpui-pre-windows.path=\"$GPUI_PRE_WINDOWS_PATCHED\""
-
-      # The runner is x86_64; the artifact name carries the architecture.
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: teams-windows-amd64
-          path: target/release/teams.exe
-
-  windows-arm:
-    name: Windows ARM64
-    runs-on: windows-11-arm
-    timeout-minutes: 90
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-        with:
-          toolchain: ${{ env.RUST_TOOLCHAIN }}
-
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          key: build-windows-arm
-          save-if: false
-
-      # After the toolchain: staging runs `cargo metadata` for aarch64.
-      - uses: ./.github/actions/setup-windows
-
-      - name: Build
-        run: cargo build -p app --release --config "patch.crates-io.gpui-pre-windows.path=\"$GPUI_PRE_WINDOWS_PATCHED\""
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: teams-windows-arm64
-          path: target/release/teams.exe
-
   macos:
     name: macOS
     runs-on: macos-latest
     timeout-minutes: 90
+    # Fork: Developer ID signing and notarization when these secrets exist (docs/macos-signing.md).
+    # Without them the build stays ad-hoc signed.
+    env:
+      MACOS_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_CERTIFICATE_P12_BASE64 }}
+      MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+      MACOS_CODESIGN_IDENTITY: ${{ secrets.MACOS_CODESIGN_IDENTITY }}
+      APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+      APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+      MACOS_BUNDLE_ID: ${{ vars.MACOS_BUNDLE_ID }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -224,17 +172,34 @@ jobs:
 
       # scripts/build-macos.sh builds the aarch64-apple-darwin binary and wraps
       # it in a .app with the icon (README "Quick start"); it needs Xcode CLT only.
+      - name: Import signing certificate
+        if: env.MACOS_CERTIFICATE_P12_BASE64 != '' && env.MACOS_CODESIGN_IDENTITY != ''
+        run: echo "MACOS_KEYCHAIN=$(scripts/macos/import-certificate.sh)" >> "$GITHUB_ENV"
+
+      - name: Write the App Store Connect key
+        if: env.APPLE_API_KEY_P8 != ''
+        run: |
+          key="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s\n' "$APPLE_API_KEY_P8" > "$key"
+          echo "APPLE_API_KEY_PATH=$key" >> "$GITHUB_ENV"
+
       - name: Build
-        run: scripts/build-macos.sh crates/app teams
+        run: |
+          # The identity only counts once its keychain was imported.
+          if [ -z "${MACOS_KEYCHAIN:-}" ]; then unset MACOS_CODESIGN_IDENTITY; fi
+          scripts/build-macos.sh crates/app teams
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: teams-macos
-          path: target/aarch64-apple-darwin/release/teams-macos.zip
+          # Fork: the disk image exists only for signed builds.
+          path: |
+            target/aarch64-apple-darwin/release/teams-macos.zip
+            target/aarch64-apple-darwin/release/teams-macos.dmg
 
   release:
     name: Release
-    needs: [linux, windows, windows-arm, macos]
+    needs: [linux, macos]
     # A failed platform must not hide the artifacts the other jobs already uploaded.
     # The job stays red afterwards when an expected asset is missing.
     if: always() && !cancelled() && startsWith(github.ref, 'refs/tags/v')
@@ -309,9 +274,11 @@ jobs:
           else
             missing+=("linux-amd64")
           fi
-          take dist/teams-windows-amd64/teams.exe "release/rusty-teams-$ver-windows-amd64.exe" "windows-amd64"
-          take dist/teams-windows-arm64/teams.exe "release/rusty-teams-$ver-windows-arm64.exe" "windows-arm64"
-          take dist/teams-macos/teams-macos.zip "release/rusty-teams-$ver-macos-arm64.zip" "macos"
+          take dist/teams-macos/teams-macos.zip "release/burrow-$ver-macos-arm64.zip" "macos" # Fork: own name
+          # Fork: the disk image for first installs; the in-app updater takes the zip.
+          if [[ -f dist/teams-macos/teams-macos.dmg ]]; then
+            cp dist/teams-macos/teams-macos.dmg "release/burrow-$ver-macos-arm64.dmg"
+          fi
           shopt -s nullglob
           # The Windows .exe and the bare Linux binary come alone: their notices are an asset.
           bare=(release/*-windows-*.exe release/*-linux-amd64)
@@ -368,7 +335,7 @@ jobs:
           # The public key comes from the variable the app is built with, so a mismatched secret fails here.
           { printf '\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00'; printf '%s' "${TEAMS_RELEASE_PUBLIC_KEY%%,*}" | base64 -d; } \
             | openssl pkey -pubin -inform DER -out "$public"
-          for binary in release/rusty-teams-*-windows-*.exe release/rusty-teams-*-linux-amd64; do
+          for binary in release/rusty-teams-*-linux-amd64; do
             [ -f "$binary" ] || continue
             openssl pkeyutl -sign -inkey "$key" -rawin -in "$binary" | base64 -w0 > "$binary.sig"
             base64 -d "$binary.sig" > "$signature"
@@ -409,7 +376,8 @@ jobs:
 
       # Points the Homebrew cask (Casks/rusty-teams.rb) at a stable release. Never moves it back.
       - name: Update Homebrew cask
-        if: steps.package.outputs.publish == 'true' && !contains(github.ref_name, '-')
+        # Fork: upstream's cask (Casks/rusty-teams.rb) is not ours to bump.
+        if: github.repository == 'danieldaeschle/rusty-teams' && steps.package.outputs.publish == 'true' && !contains(github.ref_name, '-')
         env:
           TAG: ${{ github.ref_name }}
         run: |

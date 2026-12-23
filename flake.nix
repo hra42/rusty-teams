@@ -160,7 +160,8 @@
                 "$out/bin/teams"
 
               install -m 644 "${icon}/icon.icns" "$app/Contents/Resources/icon.icns"
-              bash scripts/macos/generate-app-plist.sh \
+              # Fork: the .csreq file and flake.yml expect the upstream id.
+              MACOS_BUNDLE_ID=app.rusty-teams.teams bash scripts/macos/generate-app-plist.sh \
                 "$app" teams "$version" "$MACOSX_DEPLOYMENT_TARGET"
             ''
             + ''

@@ -10,6 +10,8 @@ app="$1"
 binary="$2"
 version="$3"
 minimumSystemVersion="$4"
+# Fork: own name and bundle id.
+bundleId="${MACOS_BUNDLE_ID:-com.hra42.burrow}"
 
 mkdir -p "$app/Contents/Resources"
 cat > "$app/Contents/Info.plist" <<PLIST
@@ -18,11 +20,11 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>Rusty Teams</string>
+    <string>Burrow</string>
     <key>CFBundleDisplayName</key>
-    <string>Rusty Teams</string>
+    <string>Burrow</string>
     <key>CFBundleIdentifier</key>
-    <string>app.rusty-teams.teams</string>
+    <string>$bundleId</string>
     <key>CFBundleExecutable</key>
     <string>$binary</string>
     <key>CFBundleIconFile</key>
@@ -38,15 +40,15 @@ cat > "$app/Contents/Info.plist" <<PLIST
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Rusty Teams uses your microphone for calls.</string>
+    <string>Burrow uses your microphone for calls.</string>
     <key>NSCameraUsageDescription</key>
-    <string>Rusty Teams uses your camera for video calls.</string>
+    <string>Burrow uses your camera for video calls.</string>
     <key>NSScreenCaptureUsageDescription</key>
-    <string>Rusty Teams shares your screen in meetings.</string>
+    <string>Burrow shares your screen in meetings.</string>
     <key>NSAudioCaptureUsageDescription</key>
-    <string>Rusty Teams shares your computer sound in meetings when you turn that on.</string>
+    <string>Burrow shares your computer sound in meetings when you turn that on.</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>Rusty Teams' sign-in browser uses Bluetooth to reach your phone when you sign in with a passkey.</string>
+    <string>Burrow's sign-in browser uses Bluetooth to reach your phone when you sign in with a passkey.</string>
 </dict>
 </plist>
 PLIST

@@ -38,7 +38,7 @@ common:
   unknown: "未知"
 notice:
   generic_detail: "發生錯誤：%{detail}"
-  refused_org_no_sign_in: "%{name} 要求進行 Rusty Teams 目前無法顯示的登入步驟，因此維持開啟您的主要組織"
+  refused_org_no_sign_in: "%{name} 要求進行 Burrow 目前無法顯示的登入步驟，因此維持開啟您的主要組織"
   refused_org: "未完成 %{name} 的登入，因此維持開啟您的主要組織。請再次切換至 %{name} 以重試。"
   personal_reaction_unavailable: "個人版 Teams Free 尚未支援：未傳送心情回應"
   personal_delete_unavailable: "個人版 Teams Free 尚未支援：未刪除訊息"
@@ -307,8 +307,8 @@ settings:
     team_mentions: "團隊 @提及"
   appearance:
     color_scheme: 配色方案
-    color_scheme_detail: Rusty Teams 使用的色彩風格
-    color_scheme_detail_custom: "Rusty Teams 使用的色彩風格。也可在 %{path} 新增自己的 .toml 檔案"
+    color_scheme_detail: Burrow 使用的色彩風格
+    color_scheme_detail_custom: "Burrow 使用的色彩風格。也可在 %{path} 新增自己的 .toml 檔案"
     theme: 佈景主題
     theme_detail: Teams 使用的外觀主題
     theme_detail_locked_light: 此配色方案一律為淺色。高對比仍然適用
@@ -318,12 +318,12 @@ settings:
     theme_dark: 深色
     theme_high_contrast: 高對比
     font: 字型
-    font_detail: Rusty Teams 使用的字型
+    font_detail: Burrow 使用的字型
     font_teams: Teams 字型
     font_system: 系統字型
     language:
       title: 語言
-      detail: Rusty Teams 介面與控制項使用的語言
+      detail: Burrow 介面與控制項使用的語言
       follow_system: 跟隨系統
     region:
       title: 地區
@@ -418,7 +418,7 @@ settings:
     not_installed: "尚未安裝"
     note_direct: "代理程式只看得到此處允許的範圍；未開啟審核時會以您的身分直接傳送。"
     note_review: "代理程式只看得到此處允許的範圍，永遠不會擅自傳送——必須由您確認。"
-    off: "已關閉 - 代理程式無法連線至 Rusty Teams"
+    off: "已關閉 - 代理程式無法連線至 Burrow"
     out_of_date: "已有新版本 - 更新"
     port: "連接埠"
     port_detail: "僅限這台電腦連線"
@@ -542,8 +542,8 @@ notify:
   sent_picture: "傳送了一張圖片"
   ends_current_call: "接受會結束目前的通話"
 install:
-  title: 要安裝 Rusty Teams 嗎？
-  body: "要將 Rusty Teams 放入 %{folder} 並加入應用程式選單嗎？"
+  title: 要安裝 Burrow 嗎？
+  body: "要將 Burrow 放入 %{folder} 並加入應用程式選單嗎？"
   move: 安裝
   not_now: 稍後再說
   dont_ask: "不要再詢問"
@@ -553,7 +553,7 @@ install:
   menu_title: 應用程式選單
   installed_detail: "已安裝於 %{folder}"
   other_copy_detail: "%{folder} 中已安裝另一個版本"
-  not_installed_detail: 尚未安裝。安裝會將 Rusty Teams 加入應用程式選單
+  not_installed_detail: 尚未安裝。安裝會將 Burrow 加入應用程式選單
   replace: 以此版本取代
   remove: 移除
   ask_on_start: 啟動時詢問是否安裝
@@ -566,16 +566,16 @@ install:
   auto_updates: 更新
   auto_updates_detail: 自動尋找新版本。已安裝的複本會自行更新；其他複本會開啟發佈頁面
   update_available_title: 有可用的更新
-  update_available_body: "已有 Rusty Teams %{version} 可供更新。您目前的版本為 %{current}。"
+  update_available_body: "已有 Burrow %{version} 可供更新。您目前的版本為 %{current}。"
   update_now: 立即更新
   update_downloading: "正在下載 %{version}... %{percent}%"
   hide: 隱藏
   update_ready_title: 更新已就緒
-  update_ready_body: "%{version} 已下載完成。請重新啟動 Rusty Teams 以完成更新。"
+  update_ready_body: "%{version} 已下載完成。請重新啟動 Burrow 以完成更新。"
   later: 稍後
   restart_now: 立即重新啟動
   open_release: 開啟發佈頁面
-  up_to_date: Rusty Teams 已是最新版本
+  up_to_date: Burrow 已是最新版本
   update_failed: "檢查更新失敗：%{detail}"
   download_failed: "下載更新失敗：%{detail}"
 calls:
@@ -1227,7 +1227,10 @@ agents:
     agents_header: 代理程式
     actions_header: 動作 - 依選單顯示順序排列
     write_with: 協作寫作模型
-    rewrite_hint: 在撰寫方塊與聊天助理列中改寫文字。Microsoft Copilot 需具備對應授權。
+    rewrite_hint: 在撰寫方塊與聊天助理列中改寫文字。
+    reasoning: "推理"
+    reasoning_hint: "此模型支援的等級，取自 OpenRouter。"
+    reasoning_default: "模型預設值"
     answer_with: "使用 %{name} 回覆"
     new_action: 新增動作
     custom_agent: 自訂代理程式
@@ -1293,7 +1296,7 @@ agents:
 auth:
   sign_in: 登入
   splash:
-    starting: 正在啟動 Rusty Teams
+    starting: 正在啟動 Burrow
     signing_in: 正在登入
     opening_browser: 正在開啟瀏覽器以進行登入…
     awaiting_browser: 請在開啟的瀏覽器視窗中登入 Teams

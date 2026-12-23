@@ -38,7 +38,7 @@ common:
   unknown: "Невідомо"
 notice:
   generic_detail: "Щось пішло не так: %{detail}"
-  refused_org_no_sign_in: "%{name} вимагає входу, який Rusty Teams поки не може тут показати, тому відкрито вашу домашню організацію"
+  refused_org_no_sign_in: "%{name} вимагає входу, який Burrow поки не може тут показати, тому відкрито вашу домашню організацію"
   refused_org: "Вхід до %{name} не завершено, тому відкрито вашу домашню організацію. Перейдіть до %{name} ще раз, щоб повторити спробу."
   personal_reaction_unavailable: "Поки недоступно в особистому Teams Free: реакцію не надіслано"
   personal_delete_unavailable: "Поки недоступно в особистому Teams Free: повідомлення не видалено"
@@ -307,8 +307,8 @@ settings:
     team_mentions: "@Згадки команди"
   appearance:
     color_scheme: Колірна схема
-    color_scheme_detail: Кольори для Rusty Teams
-    color_scheme_detail_custom: "Кольори для Rusty Teams. Власні схеми додайте як файли .toml у %{path}"
+    color_scheme_detail: Кольори для Burrow
+    color_scheme_detail_custom: "Кольори для Burrow. Власні схеми додайте як файли .toml у %{path}"
     theme: Тема
     theme_detail: Тема для Teams
     theme_detail_locked_light: Ця колірна схема завжди світла. Висока контрастність і далі діє
@@ -318,12 +318,12 @@ settings:
     theme_dark: Темна
     theme_high_contrast: Висока контрастність
     font: Шрифт
-    font_detail: Шрифт для Rusty Teams
+    font_detail: Шрифт для Burrow
     font_teams: Шрифт Teams
     font_system: Системний шрифт
     language:
       title: Мова
-      detail: Мова Rusty Teams та елементів керування
+      detail: Мова Burrow та елементів керування
       follow_system: Як у системі
     region:
       title: Регіон
@@ -418,7 +418,7 @@ settings:
     not_installed: "Не встановлено"
     note_direct: "Агенти бачать лише те, що дозволено тут. Без перевірки вони надсилають від вашого імені."
     note_review: "Агенти бачать лише те, що дозволено тут. Вони ніколи не надсилають — це робите ви."
-    off: "Вимкнено — агенти не мають доступу до Rusty Teams"
+    off: "Вимкнено — агенти не мають доступу до Burrow"
     out_of_date: "Застаріло — Оновити"
     port: "Порт"
     port_detail: "Підключатися може лише цей комп’ютер"
@@ -542,8 +542,8 @@ notify:
   sent_picture: "Надіслано зображення"
   ends_current_call: "Прийняття завершить поточний виклик"
 install:
-  title: Встановити Rusty Teams?
-  body: "Розмістити Rusty Teams у %{folder} і додати до меню застосунків?"
+  title: Встановити Burrow?
+  body: "Розмістити Burrow у %{folder} і додати до меню застосунків?"
   move: Встановити
   not_now: Не зараз
   dont_ask: "Більше не питати"
@@ -553,7 +553,7 @@ install:
   menu_title: Меню застосунків
   installed_detail: "Встановлено в %{folder}"
   other_copy_detail: "У %{folder} встановлено іншу збірку"
-  not_installed_detail: Не встановлено. Встановлення додає Rusty Teams до меню застосунків
+  not_installed_detail: Не встановлено. Встановлення додає Burrow до меню застосунків
   replace: Замінити цією збіркою
   remove: Видалити
   ask_on_start: Пропонувати встановлення під час запуску
@@ -566,16 +566,16 @@ install:
   auto_updates: Оновлення
   auto_updates_detail: Шукати нові випуски. Встановлена копія оновлюється сама; інші копії відкривають сторінку випуску
   update_available_title: Доступне оновлення
-  update_available_body: "Доступна версія Rusty Teams %{version}. У вас %{current}."
+  update_available_body: "Доступна версія Burrow %{version}. У вас %{current}."
   update_now: Оновити
   update_downloading: "Завантаження %{version}... %{percent}%"
   hide: Приховати
   update_ready_title: Оновлення готове
-  update_ready_body: "%{version} завантажено. Перезапустіть Rusty Teams, щоб завершити оновлення."
+  update_ready_body: "%{version} завантажено. Перезапустіть Burrow, щоб завершити оновлення."
   later: Пізніше
   restart_now: Перезапустити зараз
   open_release: Відкрити випуск
-  up_to_date: У вас найновіша версія Rusty Teams
+  up_to_date: У вас найновіша версія Burrow
   update_failed: "Не вдалося перевірити оновлення: %{detail}"
   download_failed: "Не вдалося завантажити оновлення: %{detail}"
 calls:
@@ -1227,7 +1227,10 @@ agents:
     agents_header: АГЕНТИ
     actions_header: ДІЇ — У ТАКОМУ ПОРЯДКУ В МЕНЮ
     write_with: Писати за допомогою
-    rewrite_hint: Переписування в полі введення та на острівці помічника чату. Для Microsoft Copilot потрібна ліцензія.
+    rewrite_hint: Переписування в полі введення та на острівці помічника чату.
+    reasoning: "Міркування"
+    reasoning_hint: "Рівні, які підтримує ця модель, за даними OpenRouter."
+    reasoning_default: "Типове для моделі"
     answer_with: "Відповісти за допомогою %{name}"
     new_action: Нова дія
     custom_agent: Власний агент
@@ -1293,7 +1296,7 @@ agents:
 auth:
   sign_in: Увійти
   splash:
-    starting: Запуск Rusty Teams
+    starting: Запуск Burrow
     signing_in: Вхід
     opening_browser: Відкриття браузера для входу…
     awaiting_browser: Увійдіть у Teams у вікні браузера, що відкрилося

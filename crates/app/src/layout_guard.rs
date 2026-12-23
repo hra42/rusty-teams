@@ -815,6 +815,19 @@ pub(crate) mod frames {
             bind_keys(cx);
             let store = Store::open_in_memory().expect("in-memory store");
             demo::seed(&store);
+            // Fork: the default command-line agents are dropped on load, so the agent
+            // button and the Agents tab need an API agent.
+            let settings = agents::AgentSettings {
+                agents: vec![agents::AgentProfile::openai()],
+                actions: vec![
+                    agents::AgentAction::answer_this("openai"),
+                    agents::AgentAction::build_this("openai"),
+                ],
+                ..Default::default()
+            };
+            store
+                .set_meta(agents::SETTINGS_KEY, &settings.to_json())
+                .expect("agent settings");
             let store = Arc::new(store);
             if agent_api {
                 crate::agent_api::init(store.clone(), true, cx);

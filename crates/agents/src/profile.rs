@@ -41,6 +41,9 @@ pub enum AgentBackend {
         model: String,
         #[serde(default)]
         api_key: String,
+        /// Fork: `reasoning.effort` for the model; empty sends none (model default).
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        reasoning_effort: String,
     },
     Anthropic {
         model: String,
@@ -237,6 +240,7 @@ impl AgentProfile {
                 base_url: base_url.to_string(),
                 model: model.to_string(),
                 api_key: api_key.to_string(),
+                reasoning_effort: String::new(),
             },
             ..Self::default()
         }

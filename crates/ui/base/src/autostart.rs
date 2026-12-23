@@ -7,7 +7,7 @@ const BACKGROUND_META_KEY: &str = "startup.open_in_background";
 const ENTRY_ID: &str = "rusty-teams";
 /// The bundle id. System Settings > Login Items lists the agent under the app.
 #[cfg(any(target_os = "macos", test))]
-const BUNDLE_ID: &str = "app.rusty-teams.teams";
+const BUNDLE_ID: &str = "com.hra42.burrow"; // Fork
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct StartupSettings {
@@ -177,7 +177,7 @@ fn installed_executable() -> io::Result<std::path::PathBuf> {
     let executable = std::env::current_exe()?;
     if is_translocated(&executable) {
         return Err(io::Error::other(
-            "move Rusty Teams to the Applications folder first",
+            "move Burrow to the Applications folder first",
         ));
     }
     Ok(executable)
@@ -277,7 +277,7 @@ fn ensure_allowed(path: &Path) -> io::Result<()> {
     // SAFETY: a class method without arguments.
     unsafe { objc2_service_management::SMAppService::openSystemSettingsLoginItems() };
     Err(io::Error::other(
-        "allow Rusty Teams under System Settings > General > Login Items",
+        "allow Burrow under System Settings > General > Login Items",
     ))
 }
 
@@ -514,17 +514,14 @@ mod tests {
 
     #[test]
     fn a_mac_login_item_is_a_launch_agent_that_runs_the_app_at_login() {
-        assert_eq!(launch_agent_label(None), "app.rusty-teams.teams");
-        assert_eq!(
-            launch_agent_label(Some("work")),
-            "app.rusty-teams.teams-work"
-        );
+        assert_eq!(launch_agent_label(None), "com.hra42.burrow");
+        assert_eq!(launch_agent_label(Some("work")), "com.hra42.burrow-work");
         let agent = launch_agent(
-            "app.rusty-teams.teams-work",
+            "com.hra42.burrow-work",
             Path::new("/Applications/R&D/Rusty Teams.app/Contents/MacOS/teams"),
             &["--account".to_owned(), "work".to_owned()],
         );
-        assert!(agent.contains("<string>app.rusty-teams.teams-work</string>"));
+        assert!(agent.contains("<string>com.hra42.burrow-work</string>"));
         let arguments = [
             "/Applications/R&amp;D/Rusty Teams.app/Contents/MacOS/teams",
             "--account",
@@ -536,7 +533,7 @@ mod tests {
         assert!(agent.contains(&format!("    <array>\n{arguments}    </array>\n")));
         assert!(agent.contains("<key>RunAtLoad</key>\n    <true/>"));
         assert!(agent.contains("<key>AbandonProcessGroup</key>\n    <true/>"));
-        assert!(agent.contains("<string>app.rusty-teams.teams</string>\n</dict>"));
+        assert!(agent.contains("<string>com.hra42.burrow</string>\n</dict>"));
     }
 
     #[test]

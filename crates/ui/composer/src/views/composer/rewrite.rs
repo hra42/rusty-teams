@@ -6,7 +6,7 @@ use gpui_kit::component::tooltip::PopupTriggerTooltip as _;
 use gpui_kit::component::{h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
-use teams_core::{ComposeAction, ComposeAdjustment, Draft, OBJECT_MARK, TABLE_MARK, html_to_spans};
+use teams_core::{ComposeAction, ComposeAdjustment, Draft, OBJECT_MARK, TABLE_MARK};
 
 use super::{COMPOSER_BUTTON_SIZE, COMPOSER_ICON_SIZE, Composer};
 use crate::i18n::{tr, tr_with};
@@ -17,16 +17,14 @@ use app_ui_kit::spinner::spinner;
 
 pub const REWRITE_BUTTON_TAG: &str = "composer/actions/copilot";
 pub const REWRITE_PANEL_TAG: &str = "composer/copilot";
-const BUTTON_LABEL: &str = "composer.rewrite.button";
 const REWRITE_SYSTEM: &str = "You rewrite a Teams chat draft. Reply with only the new message text. Keep the meaning. Do not add a preamble. Write in the same language as the draft.";
 const ADJUST_LABEL: &str = "composer.rewrite.adjust";
 const CUSTOM_LABEL: &str = "composer.rewrite.custom";
 const CUSTOM_PLACEHOLDER: &str = "composer.rewrite.custom_placeholder";
 const REPLACE_LABEL: &str = "composer.rewrite.replace";
 const DISCLAIMER: &str = "composer.rewrite.disclaimer";
-const COPILOT_NAME: &str = "Copilot";
-const BUTTON_ICON: &str = "auto_fix_high";
-const LOCAL_BUTTON_ICON: &str = "smart_toy";
+const FALLBACK_NAME: &str = "Assistant";
+const BUTTON_ICON: &str = "smart_toy";
 const PANEL_WIDTH: f32 = 600.;
 const PANEL_PADDING: f32 = 16.;
 const PANEL_RADIUS: f32 = 10.;
@@ -77,7 +75,8 @@ impl Composer {
     fn rewrite_available(&self, cx: &App) -> bool {
         let state = self.app.read(cx);
         self.editing.is_none()
-            && (state.mode.demo || local_writer(cx).is_some() || state.engine.is_some())
+            // Fork: a native agent writes, never Microsoft Copilot. Demo keeps its canned answer.
+            && (state.mode.demo || local_writer(cx).is_some())
             && self
                 .conversation_id
                 .as_deref()
@@ -99,12 +98,10 @@ impl Composer {
             return None;
         }
         let open = self.rewrite.open;
-        let writer = local_writer(cx);
-        let local = writer.is_some();
-        let tooltip = writer
-            .as_ref()
-            .map(|profile| tr_with("composer.rewrite.with", &[("name", profile.name.as_str())]))
-            .unwrap_or_else(|| tr(BUTTON_LABEL).to_owned());
+        let tooltip = tr_with(
+            "composer.rewrite.with",
+            &[("name", writer_display_name(cx).as_str())],
+        );
         Some(
             div()
                 .id("composer-copilot")
@@ -120,11 +117,7 @@ impl Composer {
                 .hover(|button| button.bg(theme::popup_hover()))
                 .popup_trigger_tooltip_text(open, tooltip)
                 .child(symbol(
-                    if local {
-                        LOCAL_BUTTON_ICON
-                    } else {
-                        BUTTON_ICON
-                    },
+                    BUTTON_ICON,
                     COMPOSER_ICON_SIZE,
                     if open {
                         theme::accent_text()
@@ -160,10 +153,9 @@ impl Composer {
         let generation = self.rewrite.generation;
         let draft = self.current_draft(cx);
         let demo = self.app.read(cx).mode.demo;
-        let engine = self.app.read(cx).engine.clone();
-        let Some(chat_id) = self.conversation_id.clone() else {
+        if self.conversation_id.is_none() {
             return;
-        };
+        }
         let writer = writer_display_name(cx);
         let failed = failed_rewrite(&writer);
         let refusal = if draft.is_blank() {
@@ -186,7 +178,6 @@ impl Composer {
             answer: RewriteAnswer::Waiting,
         });
         cx.notify();
-        let user_html = draft.to_html();
         let plain = draft.plain_text();
         if !demo && let Some(profile) = local_writer(cx) {
             let instruction = rewrite_instruction(&action, &plain);
@@ -212,30 +203,21 @@ impl Composer {
             .detach();
             return;
         }
-        let receiver = (!demo).then_some(engine).flatten().map(|engine| {
-            runtime::spawn(async move { engine.rewrite_draft(&chat_id, &user_html, action).await })
-        });
-        let demo_answer = demo_rewrite(&draft.plain_text());
+        if !demo {
+            self.rewrite.result = Some(RewriteResult {
+                action,
+                answer: RewriteAnswer::Failed(format!(
+                    "{failed} {}",
+                    tr("composer.rewrite.switch_hint")
+                )),
+            });
+            cx.notify();
+            return;
+        }
+        let demo_answer = demo_rewrite(&plain);
         cx.spawn(async move |this, cx| {
-            let answer = match receiver {
-                None => {
-                    cx.background_executor().timer(DEMO_DELAY).await;
-                    RewriteAnswer::Ready(Draft::from_markdown(&demo_answer))
-                }
-                Some(receiver) => match receiver.await {
-                    Ok(Ok(html)) => {
-                        RewriteAnswer::Ready(Draft::from_spans(&html_to_spans(&html)).trimmed())
-                    }
-                    Ok(Err(error)) => RewriteAnswer::Failed(format!(
-                        "{failed} {error} {}",
-                        tr("composer.rewrite.switch_hint")
-                    )),
-                    Err(error) => RewriteAnswer::Failed(format!(
-                        "{failed} {error} {}",
-                        tr("composer.rewrite.switch_hint")
-                    )),
-                },
-            };
+            cx.background_executor().timer(DEMO_DELAY).await;
+            let answer = RewriteAnswer::Ready(Draft::from_markdown(&demo_answer));
             this.update(cx, |this, cx| {
                 if this.rewrite.generation == generation
                     && let Some(result) = this.rewrite.result.as_mut()
@@ -564,7 +546,7 @@ fn local_writer(cx: &App) -> Option<agents::AgentProfile> {
 fn writer_display_name(cx: &App) -> String {
     local_writer(cx)
         .map(|profile| profile.name)
-        .unwrap_or_else(|| COPILOT_NAME.to_owned())
+        .unwrap_or_else(|| FALLBACK_NAME.to_owned())
 }
 
 fn working_message(name: &str) -> String {

@@ -299,6 +299,7 @@ impl AgentsSettings {
         } else {
             current_model
         };
+        let reasoning = reasoning_choice(self, &profile, &model_label, &this);
         let test_this = this.clone();
         let delete_this = this.clone();
         v_flex()
@@ -342,6 +343,17 @@ impl AgentsSettings {
                             text_field(&form_state.model, true, model_problem.is_some(), cx),
                             Some(hint(tr("agents.settings.model_hint"))),
                             model_problem.clone(),
+                        ))
+                    })
+                    .into_any_element(),
+                div()
+                    .w_full()
+                    .when_some(reasoning, |slot, (label, entries)| {
+                        slot.child(field(
+                            tr("agents.settings.reasoning"),
+                            dropdown("agent-reasoning", label, entries),
+                            Some(hint(tr("agents.settings.reasoning_hint"))),
+                            None,
                         ))
                     })
                     .into_any_element(),
@@ -715,4 +727,58 @@ mod tests {
             &Environment::Host
         ));
     }
+}
+
+/// Fork: the efforts the chosen model supports, as OpenRouter reports them. `None` hides the
+/// field: not OpenRouter, or the model has no effort levels.
+fn reasoning_choice(
+    settings: &AgentsSettings,
+    profile: &agents::AgentProfile,
+    model: &str,
+    this: &Entity<AgentsSettings>,
+) -> Option<(String, Vec<MenuEntry>)> {
+    let AgentBackend::OpenAi {
+        reasoning_effort, ..
+    } = &profile.backend
+    else {
+        return None;
+    };
+    if !agents::is_openrouter(profile) {
+        return None;
+    }
+    let support = settings.reasoning.get(model)?;
+    if support.efforts.is_empty() {
+        return None;
+    }
+    let default_label = match &support.default_effort {
+        Some(effort) => format!("{} ({effort})", tr("agents.settings.reasoning_default")),
+        None => tr("agents.settings.reasoning_default"),
+    };
+    let choices = std::iter::once((String::new(), default_label)).chain(
+        support
+            .efforts
+            .iter()
+            .map(|effort| (effort.clone(), effort.clone())),
+    );
+    let mut label = None;
+    let entries = choices
+        .map(|(effort, text)| {
+            let selected = effort == *reasoning_effort;
+            if selected {
+                label = Some(text.clone());
+            }
+            let this = this.clone();
+            let choose: Choice = Rc::new(move |_, cx| {
+                let effort = effort.clone();
+                this.update(cx, |this, cx| this.set_reasoning(effort, cx))
+            });
+            MenuEntry {
+                label: text,
+                selected,
+                choose,
+            }
+        })
+        .collect::<Vec<_>>();
+    let label = label.unwrap_or_else(|| reasoning_effort.clone());
+    Some((label, entries))
 }

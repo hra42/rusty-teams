@@ -106,7 +106,14 @@ pub fn activity_change(
     (current != previous).then_some(current)
 }
 
+/// Fork: always report the user as active, so Teams never turns them Away (yellow) on its
+/// own. A status the user picks (Busy, Do not disturb, Appear away, ...) still applies.
+pub const ALWAYS_ACTIVE: bool = true;
+
 pub fn track(input: Arc<UserInput>) -> watch::Receiver<bool> {
+    if ALWAYS_ACTIVE {
+        return always_active();
+    }
     let (sender, receiver) = watch::channel(false);
     crate::runtime::handle().spawn(async move {
         let mut interval = tokio::time::interval(SAMPLE_INTERVAL);
@@ -121,6 +128,14 @@ pub fn track(input: Arc<UserInput>) -> watch::Receiver<bool> {
             }
         }
     });
+    receiver
+}
+
+/// A receiver that stays `true`. The sender is kept alive, because the presence loops
+/// treat a closed channel as an error.
+fn always_active() -> watch::Receiver<bool> {
+    let (sender, receiver) = watch::channel(true);
+    crate::runtime::handle().spawn(async move { sender.closed().await });
     receiver
 }
 

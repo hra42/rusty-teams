@@ -7,12 +7,29 @@ const RUNS_KEY: &str = "agents.runs";
 pub const RUNS_HISTORY_LIMIT: usize = 50;
 
 pub fn load_settings(store: &Store) -> AgentSettings {
-    store
+    let settings = store
         .meta(SETTINGS_KEY)
         .ok()
         .flatten()
         .and_then(|json| AgentSettings::from_json(&json).ok())
-        .unwrap_or_default()
+        .unwrap_or_default();
+    // Fork: upstream's runner tests still drive command agents, so they keep them.
+    if cfg!(test) {
+        settings
+    } else {
+        api_only(settings)
+    }
+}
+
+/// Fork: only API agents (OpenAI, OpenRouter, Anthropic, OpenAI-compatible). Command-line
+/// agents (Claude Code, Copilot CLI, Codex, ...) and the actions bound to them are dropped.
+pub fn api_only(mut settings: AgentSettings) -> AgentSettings {
+    settings.agents.retain(|agent| agent.is_chat());
+    let agents = &settings.agents;
+    settings
+        .actions
+        .retain(|action| agents.iter().any(|agent| agent.id == action.agent_id));
+    settings
 }
 
 pub fn save_settings(store: &Store, settings: &AgentSettings) {
@@ -62,6 +79,16 @@ mod tests {
         settings.actions[0].label = "Ask".to_owned();
         save_settings(&store, &settings);
         assert_eq!(load_settings(&store), settings);
+    }
+
+    #[test]
+    fn command_agents_and_their_actions_are_dropped() {
+        let mut settings = AgentSettings::default();
+        settings.agents.push(agents::AgentProfile::openai());
+        settings.actions.push(AgentAction::answer_this("openai"));
+        let settings = api_only(settings);
+        assert_eq!(settings.agents, vec![agents::AgentProfile::openai()]);
+        assert_eq!(settings.actions, vec![AgentAction::answer_this("openai")]);
     }
 
     #[test]

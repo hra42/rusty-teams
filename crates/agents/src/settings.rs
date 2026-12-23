@@ -453,6 +453,7 @@ mod tests {
             base_url: "http://127.0.0.1:11434/v1".to_owned(),
             model: "qwen3.5:9b".to_owned(),
             api_key: String::new(),
+            reasoning_effort: String::new(),
         };
         settings.write_with = "ollama".to_owned();
         let loaded = AgentSettings::from_json(&settings.to_json()).unwrap();
@@ -471,6 +472,7 @@ mod tests {
             base_url: "http://127.0.0.1:11434/v1".to_owned(),
             model: "qwen3.5:9b".to_owned(),
             api_key: String::new(),
+            reasoning_effort: String::new(),
         };
         settings.write_with = "ollama".to_owned();
         assert_eq!(

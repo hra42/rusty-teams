@@ -65,6 +65,8 @@ pub struct AgentsSettings {
     pub(super) action_form: Option<ActionForm>,
     pub(super) probe: Probe,
     pub(super) models: Vec<String>,
+    /// Fork: reasoning support per model id, filled for OpenRouter agents.
+    pub(super) reasoning: std::collections::HashMap<String, agents::ModelReasoning>,
     models_request: u64,
     pub(super) found: Vec<agents::CliHit>,
     scanned: bool,
@@ -107,6 +109,7 @@ impl AgentsSettings {
             action_form: None,
             probe: Probe::Idle,
             models: Vec::new(),
+            reasoning: Default::default(),
             models_request: 0,
             found: Vec::new(),
             scanned: false,
@@ -122,6 +125,7 @@ impl AgentsSettings {
         self.form_subscriptions.clear();
         self.probe = Probe::Idle;
         self.models.clear();
+        self.reasoning.clear();
         self.models_request += 1;
         cx.notify();
     }
@@ -280,7 +284,12 @@ impl AgentsSettings {
                                 base_url: url,
                                 model: current,
                                 api_key,
+                                reasoning_effort,
                             } => {
+                                // Fork: an effort belongs to the model it was chosen for.
+                                if *current != model {
+                                    reasoning_effort.clear();
+                                }
                                 *url = base_url;
                                 *current = model;
                                 if !typed_key.is_empty() {
@@ -324,12 +333,76 @@ impl AgentsSettings {
         self.commit_agent(cx);
     }
 
+    /// Fork: stores the reasoning effort of the open agent; empty means the model default.
+    pub(super) fn set_reasoning(&mut self, effort: String, cx: &mut Context<Self>) {
+        let Some(id) = self.agent_form.as_ref().map(|form| form.id.clone()) else {
+            return;
+        };
+        self.runs.update(cx, |runs, cx| {
+            runs.update_settings(
+                |settings| {
+                    if let Some(AgentBackend::OpenAi {
+                        reasoning_effort, ..
+                    }) = settings
+                        .agents
+                        .iter_mut()
+                        .find(|agent| agent.id == id)
+                        .map(|agent| &mut agent.backend)
+                    {
+                        *reasoning_effort = effort;
+                    }
+                },
+                cx,
+            )
+        });
+    }
+
+    /// Fork: OpenRouter lists the pinned models and reads their reasoning support.
+    fn refresh_openrouter_models(&mut self, profile: AgentProfile, cx: &mut Context<Self>) {
+        self.models_request += 1;
+        let ticket = self.models_request;
+        self.probe = Probe::Running;
+        cx.notify();
+        let receiver = runtime::spawn(async move { agents::reasoning_support(&profile).await });
+        cx.spawn(async move |this, cx| {
+            let result = receiver
+                .await
+                .unwrap_or_else(|_| Err(tr("state.cancelled")));
+            this.update(cx, |this, cx| {
+                if this.models_request != ticket {
+                    return;
+                }
+                match result {
+                    Ok(support) => {
+                        this.models = agents::pinned_available(&support, &[]);
+                        this.reasoning = support;
+                        this.probe = Probe::Found(tr_with(
+                            "agents.settings.models_many",
+                            &[("count", &this.models.len().to_string())],
+                        ));
+                    }
+                    Err(error) => {
+                        this.models = agents::PINNED_MODELS.map(str::to_owned).to_vec();
+                        this.reasoning.clear();
+                        this.probe = Probe::Missing(localize_agent_message(&error));
+                    }
+                }
+                cx.notify();
+            })
+            .ok();
+        })
+        .detach();
+    }
+
     pub(super) fn refresh_models(&mut self, cx: &mut Context<Self>) {
         let Some(profile) = self.current_agent(cx) else {
             return;
         };
         if !profile.is_chat() {
             return;
+        }
+        if agents::is_openrouter(&profile) {
+            return self.refresh_openrouter_models(profile, cx);
         }
         self.models_request += 1;
         let ticket = self.models_request;
@@ -652,7 +725,29 @@ impl AgentsSettings {
 
 type Preset = (&'static str, fn() -> AgentProfile);
 
+// Fork: API providers only. No Claude Code, Copilot CLI, Codex CLI, Ollama or custom command.
 fn agent_presets() -> Vec<Preset> {
+    vec![
+        ("OpenAI", AgentProfile::openai),
+        ("OpenRouter", openrouter_preset),
+        ("Anthropic", AgentProfile::anthropic),
+        ("OpenAI-compatible", AgentProfile::openai_compatible),
+    ]
+}
+
+/// Fork: a new OpenRouter agent starts on Mistral 5 Nano instead of `openrouter/auto`.
+const OPENROUTER_DEFAULT_MODEL: &str = "mistralai/mistral-5-nano";
+
+fn openrouter_preset() -> AgentProfile {
+    let mut profile = AgentProfile::openrouter();
+    if let AgentBackend::OpenAi { model, .. } = &mut profile.backend {
+        *model = OPENROUTER_DEFAULT_MODEL.to_owned();
+    }
+    profile
+}
+
+#[allow(dead_code)]
+fn upstream_agent_presets() -> Vec<Preset> {
     fn custom() -> AgentProfile {
         AgentProfile {
             id: "custom".to_owned(),
@@ -688,37 +783,37 @@ fn agent_presets() -> Vec<Preset> {
     presets
 }
 
+// Fork: no Microsoft Copilot entry. An empty or stale choice falls back to the first
+// chat agent, like `local_writer`.
 fn write_with_label(settings: &agents::AgentSettings) -> String {
-    if settings.write_with.is_empty() {
-        return "Microsoft Copilot".to_owned();
-    }
     settings
-        .agents
-        .iter()
-        .find(|agent| agent.id == settings.write_with && agent.is_chat())
+        .write_with_profile()
+        .or_else(|| settings.agents.iter().find(|agent| agent.is_chat()))
         .map(|agent| agent.name.clone())
-        .unwrap_or_else(|| "Microsoft Copilot".to_owned())
+        .unwrap_or_else(|| tr("settings.mcp.none"))
 }
 
 fn write_with_entries(
     settings: &agents::AgentSettings,
     this: &Entity<AgentsSettings>,
 ) -> Vec<MenuEntry> {
-    let mut entries = vec![write_with_entry(
-        this,
-        "Microsoft Copilot",
-        "",
-        settings.write_with.is_empty(),
-    )];
-    for agent in settings.agents.iter().filter(|agent| agent.is_chat()) {
-        entries.push(write_with_entry(
-            this,
-            &agent.name,
-            &agent.id,
-            settings.write_with == agent.id,
-        ));
-    }
-    entries
+    let current = settings
+        .write_with_profile()
+        .or_else(|| settings.agents.iter().find(|agent| agent.is_chat()))
+        .map(|agent| agent.id.as_str());
+    settings
+        .agents
+        .iter()
+        .filter(|agent| agent.is_chat())
+        .map(|agent| {
+            write_with_entry(
+                this,
+                &agent.name,
+                &agent.id,
+                current == Some(agent.id.as_str()),
+            )
+        })
+        .collect()
 }
 
 fn write_with_entry(
@@ -805,10 +900,8 @@ fn small_button(id: (&'static str, usize), name: IconName, enabled: bool) -> Sta
 
 impl AgentsSettings {
     fn list_page(&mut self, cx: &mut Context<Self>) -> Div {
-        if !self.scanned {
-            self.found = agents::scan_clis();
-            self.scanned = true;
-        }
+        // Fork: no command-line agents, so no scan for them.
+        self.scanned = true;
         let settings = self.runs.read(cx).settings().clone();
         let found: Vec<agents::CliHit> = self
             .found
@@ -937,31 +1030,35 @@ impl AgentsSettings {
         let on_computer = tr("agents.settings.on_this_computer");
         let agents_header = tr("agents.settings.agents_header");
         let actions_header = tr("agents.settings.actions_header");
+        // Fork: the «On this computer» CLI section is hidden.
+        let show_found = false;
         v_flex()
             .w_full()
-            .child(section_header(
-                on_computer.clone(),
-                Some(
-                    Button::new("rescan-clis")
-                        .link()
-                        .label(tr("agents.settings.scan_again"))
-                        .on_click(move |_, _, cx| rescan.update(cx, |this, cx| this.rescan(cx)))
-                        .into_any_element(),
-                ),
-            ))
-            .child(v_flex().w_full().px(px(8.)).children(found_rows).when(
-                found.is_empty(),
-                |rows| {
-                    rows.child(
-                        div()
-                            .px(px(12.))
-                            .py(px(8.))
-                            .text_size(px(12.))
-                            .text_color(theme::text_muted())
-                            .child(tr("agents.settings.no_cli_found")),
-                    )
-                },
-            ))
+            .when(show_found, |page| {
+                page.child(section_header(
+                    on_computer.clone(),
+                    Some(
+                        Button::new("rescan-clis")
+                            .link()
+                            .label(tr("agents.settings.scan_again"))
+                            .on_click(move |_, _, cx| rescan.update(cx, |this, cx| this.rescan(cx)))
+                            .into_any_element(),
+                    ),
+                ))
+                .child(v_flex().w_full().px(px(8.)).children(found_rows).when(
+                    found.is_empty(),
+                    |rows| {
+                        rows.child(
+                            div()
+                                .px(px(12.))
+                                .py(px(8.))
+                                .text_size(px(12.))
+                                .text_color(theme::text_muted())
+                                .child(tr("agents.settings.no_cli_found")),
+                        )
+                    },
+                ))
+            })
             .child(section_header(
                 agents_header.clone(),
                 Some(
@@ -1023,6 +1120,11 @@ impl Render for AgentsSettings {
 #[cfg(test)]
 mod tests {
     use super::{move_item, unique_id};
+
+    #[test]
+    fn the_openrouter_preset_starts_on_a_pinned_model() {
+        assert!(agents::PINNED_MODELS.contains(&super::OPENROUTER_DEFAULT_MODEL));
+    }
 
     #[test]
     fn ids_get_a_numeric_suffix_when_taken() {

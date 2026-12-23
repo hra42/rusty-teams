@@ -38,7 +38,7 @@ common:
   unknown: "غير معروف"
 notice:
   generic_detail: "حدث خطأ ما: %{detail}"
-  refused_org_no_sign_in: "يطلب %{name} تسجيل دخول لا يمكن لـ Rusty Teams عرضه هنا بعد، لذا تم فتح مؤسستك الرئيسية"
+  refused_org_no_sign_in: "يطلب %{name} تسجيل دخول لا يمكن لـ Burrow عرضه هنا بعد، لذا تم فتح مؤسستك الرئيسية"
   refused_org: "لم يكتمل تسجيل الدخول إلى %{name}، لذا تم فتح مؤسستك الرئيسية. أعد التبديل إلى %{name} لإعادة المحاولة."
   personal_reaction_unavailable: "غير متاح على Teams Free الشخصي بعد: لم يتم إرسال التفاعل"
   personal_delete_unavailable: "غير متاح على Teams Free الشخصي بعد: لم يتم حذف الرسالة"
@@ -307,8 +307,8 @@ settings:
     team_mentions: "الإشارات للفريق @"
   appearance:
     color_scheme: مخطط الألوان
-    color_scheme_detail: الألوان المستخدمة لـ Rusty Teams
-    color_scheme_detail_custom: "الألوان المستخدمة لـ Rusty Teams. أضف ألوانك الخاصة كملفات .toml في %{path}"
+    color_scheme_detail: الألوان المستخدمة لـ Burrow
+    color_scheme_detail_custom: "الألوان المستخدمة لـ Burrow. أضف ألوانك الخاصة كملفات .toml في %{path}"
     theme: السمة
     theme_detail: السمة المستخدمة لـ Teams
     theme_detail_locked_light: هذا المخطط فاتح دائماً. التباين العالي لا يزال ينطبق
@@ -318,12 +318,12 @@ settings:
     theme_dark: داكن
     theme_high_contrast: تباين عالٍ
     font: الخط
-    font_detail: خط لـ Rusty Teams
+    font_detail: خط لـ Burrow
     font_teams: خط Teams
     font_system: خط النظام
     language:
       title: اللغة
-      detail: اللغة لـ Rusty Teams والتحكم
+      detail: اللغة لـ Burrow والتحكم
       follow_system: اتبع النظام
     region:
       title: المنطقة
@@ -418,7 +418,7 @@ settings:
     not_installed: "غير مثبّت"
     note_direct: "يرى الوكلاء فقط ما هو مسموح هنا. بدون مراجعة يرسلون نيابة عنك."
     note_review: "لا يرى الوكلاء إلا ما هو مسموح هنا. لا يرسلون أبداً؛ أنت من يرسل."
-    off: "معطّل - لا يمكن للوكلاء الوصول إلى Rusty Teams"
+    off: "معطّل - لا يمكن للوكلاء الوصول إلى Burrow"
     out_of_date: "قديم - تحديث"
     port: "منفذ"
     port_detail: "يمكن لهذا الحاسوب فقط الاتصال"
@@ -542,8 +542,8 @@ notify:
   sent_picture: "أرسل صورة"
   ends_current_call: "القبول ينهي المكالمة الحالية"
 install:
-  title: تثبيت Rusty Teams؟
-  body: "وضع Rusty Teams في %{folder} وإضافته إلى قائمة التطبيقات؟"
+  title: تثبيت Burrow؟
+  body: "وضع Burrow في %{folder} وإضافته إلى قائمة التطبيقات؟"
   move: تثبيت
   not_now: ليس الآن
   dont_ask: "لا تسأل مرة أخرى"
@@ -553,7 +553,7 @@ install:
   menu_title: قائمة التطبيقات
   installed_detail: "مثبّت في %{folder}"
   other_copy_detail: "نسخة أخرى مثبّتة في %{folder}"
-  not_installed_detail: غير مثبّت. التثبيت يضع Rusty Teams في قائمة التطبيقات
+  not_installed_detail: غير مثبّت. التثبيت يضع Burrow في قائمة التطبيقات
   replace: استبدال بهذه النسخة
   remove: إزالة
   ask_on_start: اسأل عن التثبيت عند البدء
@@ -566,16 +566,16 @@ install:
   auto_updates: التحديثات
   auto_updates_detail: ابحث عن إصدارات جديدة. النسخة المثبّتة تحدّث نفسها؛ النسخ الأخرى تفتح صفحة الإصدار
   update_available_title: تحديث متاح
-  update_available_body: "Rusty Teams %{version} متاح. لديك %{current}."
+  update_available_body: "Burrow %{version} متاح. لديك %{current}."
   update_now: تحديث
   update_downloading: "جارٍ تنزيل %{version}... %{percent}%"
   hide: إخفاء
   update_ready_title: التحديث جاهز
-  update_ready_body: "%{version} تم تنزيله. أعد تشغيل Rusty Teams لإكمال التحديث."
+  update_ready_body: "%{version} تم تنزيله. أعد تشغيل Burrow لإكمال التحديث."
   later: لاحقًا
   restart_now: إعادة تشغيل الآن
   open_release: فتح الإصدار
-  up_to_date: Rusty Teams محدّث
+  up_to_date: Burrow محدّث
   update_failed: "فشل التحقق من التحديث: %{detail}"
   download_failed: "فشل تنزيل التحديث: %{detail}"
 calls:
@@ -1227,7 +1227,10 @@ agents:
     agents_header: الوكلاء
     actions_header: الإجراءات - بهذا الترتيب في القائمة
     write_with: الكتابة باستخدام
-    rewrite_hint: أعد الكتابة في محرر الرسائل وجزيرة مساعد الدردشة. يتطلب Microsoft Copilot ترخيصًا.
+    rewrite_hint: أعد الكتابة في محرر الرسائل وجزيرة مساعد الدردشة.
+    reasoning: "الاستدلال"
+    reasoning_hint: "مستويات الجهد التي يدعمها هذا النموذج، مقروءة من OpenRouter."
+    reasoning_default: "الإعداد الافتراضي للنموذج"
     answer_with: "الإجابة باستخدام %{name}"
     new_action: إجراء جديد
     custom_agent: وكيل مخصص
@@ -1293,7 +1296,7 @@ agents:
 auth:
   sign_in: تسجيل الدخول
   splash:
-    starting: بدء Rusty Teams
+    starting: بدء Burrow
     signing_in: جارٍ تسجيل الدخول
     opening_browser: جارٍ فتح المتصفح لتسجيل الدخول…
     awaiting_browser: سجّل الدخول إلى Teams في نافذة المتصفح التي فتحت

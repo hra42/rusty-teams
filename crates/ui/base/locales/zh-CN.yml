@@ -38,7 +38,7 @@ common:
   unknown: "未知"
 notice:
   generic_detail: "出了点问题：%{detail}"
-  refused_org_no_sign_in: "%{name} 要求登录，但 Rusty Teams 暂时无法在此显示登录页面，已为你打开主组织。"
+  refused_org_no_sign_in: "%{name} 要求登录，但 Burrow 暂时无法在此显示登录页面，已为你打开主组织。"
   refused_org: "未能登录 %{name}，已为你打开主组织。请再次切换到 %{name} 重试。"
   personal_reaction_unavailable: "Teams 免费版个人帐户暂不支持此操作，未发送表情回应。"
   personal_delete_unavailable: "Teams 免费版个人帐户暂不支持此操作，未删除消息。"
@@ -307,8 +307,8 @@ settings:
     team_mentions: "@提及团队"
   appearance:
     color_scheme: 配色方案
-    color_scheme_detail: Rusty Teams 使用的颜色
-    color_scheme_detail_custom: "Rusty Teams 使用的颜色。也可在 %{path} 中添加自己的 .toml 文件"
+    color_scheme_detail: Burrow 使用的颜色
+    color_scheme_detail_custom: "Burrow 使用的颜色。也可在 %{path} 中添加自己的 .toml 文件"
     theme: 主题
     theme_detail: Teams 使用的主题
     theme_detail_locked_light: 此配色方案始终为浅色。高对比度仍然有效
@@ -318,12 +318,12 @@ settings:
     theme_dark: 深色
     theme_high_contrast: 高对比度
     font: 字体
-    font_detail: Rusty Teams 使用的字体
+    font_detail: Burrow 使用的字体
     font_teams: Teams 字体
     font_system: 系统字体
     language:
       title: 语言
-      detail: Rusty Teams 界面和控件使用的语言
+      detail: Burrow 界面和控件使用的语言
       follow_system: 跟随系统
     region:
       title: 区域
@@ -542,8 +542,8 @@ notify:
   sent_picture: "发送了一张图片"
   ends_current_call: "接听将结束当前通话"
 install:
-  title: 要安装 Rusty Teams 吗？
-  body: "要将 Rusty Teams 安装到 %{folder} 并添加到应用程序菜单吗？"
+  title: 要安装 Burrow 吗？
+  body: "要将 Burrow 安装到 %{folder} 并添加到应用程序菜单吗？"
   move: 安装
   not_now: 以后再说
   dont_ask: "不再询问"
@@ -553,7 +553,7 @@ install:
   menu_title: 应用程序菜单
   installed_detail: "已安装到 %{folder}"
   other_copy_detail: "%{folder} 中已安装其他版本"
-  not_installed_detail: 未安装。安装后，Rusty Teams 会出现在应用程序菜单中
+  not_installed_detail: 未安装。安装后，Burrow 会出现在应用程序菜单中
   replace: 替换为此版本
   remove: 移除
   ask_on_start: 启动时询问是否安装
@@ -566,16 +566,16 @@ install:
   auto_updates: 更新
   auto_updates_detail: 检查是否有新版本。已安装的副本可自行更新，其他副本会打开发布页面
   update_available_title: 有可用更新
-  update_available_body: "Rusty Teams %{version} 现已推出。你当前使用的是 %{current}。"
+  update_available_body: "Burrow %{version} 现已推出。你当前使用的是 %{current}。"
   update_now: 更新
   update_downloading: "正在下载 %{version}… %{percent}%"
   hide: 隐藏
   update_ready_title: 更新已就绪
-  update_ready_body: "已下载 %{version}。请重启 Rusty Teams 以完成更新。"
+  update_ready_body: "已下载 %{version}。请重启 Burrow 以完成更新。"
   later: 稍后
   restart_now: 立即重启
   open_release: 打开发布页面
-  up_to_date: Rusty Teams 已是最新版本
+  up_to_date: Burrow 已是最新版本
   update_failed: "检查更新失败：%{detail}"
   download_failed: "下载更新失败：%{detail}"
 calls:
@@ -1227,7 +1227,10 @@ agents:
     agents_header: 智能体
     actions_header: 操作（按以下顺序显示在菜单中）
     write_with: 写作工具
-    rewrite_hint: 在撰写框和聊天助手面板中改写内容。使用 Microsoft Copilot 需要许可证。
+    rewrite_hint: 在撰写框和聊天助手面板中改写内容。
+    reasoning: "推理"
+    reasoning_hint: "此模型支持的强度级别，读取自 OpenRouter。"
+    reasoning_default: "模型默认值"
     answer_with: "使用 %{name} 回复"
     new_action: 新操作
     custom_agent: 自定义智能体
@@ -1293,7 +1296,7 @@ agents:
 auth:
   sign_in: 登录
   splash:
-    starting: 正在启动 Rusty Teams
+    starting: 正在启动 Burrow
     signing_in: 正在登录
     opening_browser: 正在打开浏览器以登录…
     awaiting_browser: 请在已打开的浏览器窗口中登录 Teams

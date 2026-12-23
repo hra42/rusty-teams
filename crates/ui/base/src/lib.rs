@@ -23,6 +23,7 @@ mod linux_idle;
 pub mod linux_mic_mute;
 #[cfg(locales_from_disk)]
 mod locale_catalogs;
+pub mod mac_update; // Fork
 pub mod native_dumps;
 pub mod open_link;
 pub mod orgs;
@@ -40,7 +41,7 @@ pub mod user_activity;
 pub mod version;
 pub mod window_focus;
 
-pub const APP_NAME: &str = "Rusty Teams";
+pub const APP_NAME: &str = "Burrow"; // Fork: own name, see FORK.md
 
 /// The name the desktop shows for this instance: windows, tray, toasts, autostart.
 pub fn app_name() -> std::borrow::Cow<'static, str> {

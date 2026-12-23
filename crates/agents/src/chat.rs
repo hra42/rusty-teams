@@ -273,7 +273,7 @@ fn chat_url(base_url: &str) -> String {
     format!("{base}/chat/completions")
 }
 
-fn models_url(base_url: &str) -> String {
+pub(crate) fn models_url(base_url: &str) -> String {
     let base = base_url.trim().trim_end_matches('/');
     if base.contains(":11434") {
         let origin = base.trim_end_matches("/v1");
@@ -308,6 +308,7 @@ fn build_post_request(
     if !anthropic {
         payload["model"] = Value::String(model);
     }
+    crate::openrouter::apply_reasoning(profile, &mut payload); // Fork
     let mut request = client.post(&url).json(&payload);
     request = authorize(request, &key, anthropic);
     if !anthropic && is_opencode_host(&url) {
@@ -331,7 +332,7 @@ async fn post(
     read_json(request).await
 }
 
-async fn get(key: &str, url: &str, anthropic: bool) -> Result<Value, String> {
+pub(crate) async fn get(key: &str, url: &str, anthropic: bool) -> Result<Value, String> {
     let client = client(PROBE_TIMEOUT)?;
     let request = authorize(client.get(url), key, anthropic);
     read_json(request).await
@@ -343,6 +344,7 @@ fn endpoint(profile: &AgentProfile) -> Result<(String, String, bool, String), St
             base_url,
             model,
             api_key,
+            ..
         } => {
             if model.trim().is_empty() {
                 return Err("choose a model first".to_owned());
@@ -605,6 +607,7 @@ mod tests {
                 base_url: base_url.to_owned(),
                 model: "test-model".to_owned(),
                 api_key: "test-key".to_owned(),
+                reasoning_effort: String::new(),
             },
             ..AgentProfile::default()
         }

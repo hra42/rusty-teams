@@ -1,46 +1,32 @@
 <div align="center">
 
-<img src="crates/app/assets/icon/teams-fast-256.png" alt="Rusty Teams logo" width="112">
+<img src="crates/app/assets/icon/teams-fast-256.png" alt="Burrow logo" width="112">
 
-# Rusty Teams
+# Burrow
 
-**A native Microsoft Teams client, written in Rust. Runs on Windows, Linux and macOS. Just sign in.**
+**A native, private chat client for Microsoft Teams accounts, written in Rust. Built for macOS, also runs on Linux.**
 
 [![Rust](https://img.shields.io/badge/Rust-2024-dea584?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![GPUI](https://img.shields.io/badge/UI-GPUI-c4642d)](https://www.gpui.rs/)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-3b3b3b)](#platforms)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-3b3b3b)](#platforms)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043)](LICENSE)
-[![Discord](https://img.shields.io/badge/chat-Discord-5865f2?logo=discord&logoColor=white)](https://discord.gg/SPQQp3DCH)
 
-[Install](#install) · [Features](#features) · [How it works](#how-it-works) · [Roadmap](ROADMAP.md) · [Discord](https://discord.gg/SPQQp3DCH)
-
-<a href="https://youtu.be/TbThfI_MqEI"><img src="site/assets/img/promo-youtube.jpg" alt="Rusty Teams product tour on YouTube" width="800"></a>
+[Install](#install) · [Features](#features) · [How it works](#how-it-works) · [Fork changes](FORK.md)
 
 </div>
 
 > [!NOTE]
-> Unofficial, not affiliated with Microsoft. It uses the same web APIs as the Teams web app, which can change at any time.
+> Unofficial and not affiliated with, endorsed by or sponsored by Microsoft. Microsoft Teams is a trademark of Microsoft Corporation, named here only to say which service Burrow works with. Burrow uses the same web APIs as the Teams web app, which can change at any time.
+>
+> Burrow is a fork of [Rusty Teams](https://github.com/danieldaeschle/rusty-teams) by Daniel Däschle (MIT). [FORK.md](FORK.md) lists what differs.
 
 ## Install
 
-```sh
-# Linux and macOS (recommended)
-curl -fsSL https://rusty-teams.app/install.sh | sh
+Download `burrow-<version>-macos-arm64.dmg` from the [releases](https://github.com/hra42/rusty-teams/releases), open it and drag Burrow to Applications. The app is signed and notarized, so it opens without a Gatekeeper warning, and it updates itself: it offers each new release and installs it on restart. It needs an Apple Silicon Mac with macOS 14 or later.
 
-# macOS with Homebrew
-brew tap danieldaeschle/rusty-teams https://github.com/danieldaeschle/rusty-teams
-brew install --cask danieldaeschle/rusty-teams/rusty-teams
+Then sign in with your work account: nothing to register, so it works in company tenants too.
 
-# Nightly build of main
-curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly
-```
-
-On Windows, run the installer from [Releases](https://github.com/danieldaeschle/rusty-teams/releases). Then sign in with your work account: nothing to register, so it works in company tenants too.
-
-> [!NOTE]
-> The macOS app is not notarized yet ([#876](https://github.com/danieldaeschle/rusty-teams/issues/876)), so macOS blocks the first start. Allow it under System Settings > Privacy & Security > Open Anyway.
-
-A nightly updates to newer nightlies and then to the next release. Homebrew installs update with `brew upgrade`.
+To build it yourself, see [Build from source](#build-from-source) and [docs/macos-signing.md](docs/macos-signing.md).
 
 ## Features
 
@@ -101,7 +87,7 @@ Expect dropped audio or video, failed joins and crashes. For an important call, 
 <details>
 <summary><b>App</b></summary>
 
-- Automatic updates on Windows, opt-in on Linux
+- Opt-in updates on Linux
 - Guest orgs: switch between your home and guest tenants, with unread counts
 - Single instance, tray icon
 
@@ -111,13 +97,13 @@ After each call, a pseudonymized call report is saved to the app data folder `ca
 
 ## Platforms
 
-| | Windows | Linux | macOS |
-|---|---|---|---|
-| Supported | x64 and ARM64 | x86_64 on Wayland | macOS 14+ on Apple Silicon only (no Intel builds) |
-| Download | `.exe` | `.tar.gz`, AppImage, deb, rpm, Arch package, Flatpak | `.app` |
-| Sign-in | Embedded WebView2 | Your browser, headless | Your browser, headless |
-| Tray | Yes | StatusNotifierItem | Menu bar |
-| Updates | Download in the background, restart when idle | Asks, when installed under `~/.local`. Flatpak does not check | Opens the release page |
+| | macOS | Linux |
+|---|---|---|
+| Supported | macOS 14+ on Apple Silicon only (no Intel builds) | x86_64 on Wayland |
+| Download | `.dmg`, `.app` | `.tar.gz`, AppImage, deb, rpm, Arch package, Flatpak |
+| Sign-in | Your browser, headless | Your browser, headless |
+| Tray | Menu bar | StatusNotifierItem |
+| Updates | Asks, then downloads and restarts | Does not check |
 
 <details>
 <summary><b>Sign-in on Linux and macOS</b></summary>
@@ -126,8 +112,8 @@ After each call, a pseudonymized call report is saved to the app data folder `ca
 - Settings > General > Teams session browser picks another one.
 - The browser runs headless with its own profile and only shows a window when Teams asks you to sign in.
 - `--endpoint` connects to a Chrome you started yourself.
-- On macOS, if clicking Chrome in the Dock opens no window after Rusty Teams starts, quit both apps and run `open --env TEAMS_CHROME_FIRST=1 -a "Rusty Teams"`. For that run, Rusty Teams starts Google Chrome hidden before its own headless Chrome if Chrome is closed. This can restore personal tabs. The two profiles stay separate.
-- On macOS, Rusty Teams starts Firefox, Zen, LibreWolf or Floorp in the background first when that app is closed, so the Dock icon still opens your own browser. This can restore personal tabs. The two profiles stay separate.
+- On macOS, if clicking Chrome in the Dock opens no window after Burrow starts, quit both apps and run `open --env TEAMS_CHROME_FIRST=1 -a "Burrow"`. For that run, Burrow starts Google Chrome hidden before its own headless Chrome if Chrome is closed. This can restore personal tabs. The two profiles stay separate.
+- On macOS, Burrow starts Firefox, Zen, LibreWolf or Floorp in the background first when that app is closed, so the Dock icon still opens your own browser. This can restore personal tabs. The two profiles stay separate.
 
 </details>
 
@@ -156,12 +142,12 @@ Release builds include an OAuth client. To use your own, paste its client ID and
 
 ## How it works
 
-Rusty Teams signs you in through a hidden Teams web page and borrows that page's tokens for its API calls.
+Burrow signs you in through a hidden Teams web page and borrows that page's tokens for its API calls.
 
 It never sees your password: the Microsoft session stays in the sign-in browser profile, and Google Calendar refresh tokens go to the OS keyring. The app starts from a local cache, then syncs live over the Teams realtime socket.
 
 ```text
-┌─ Rusty Teams (Rust) ─────────────────────────────────────────────┐
+┌─ Burrow (Rust) ──────────────────────────────────────────────────┐
 │                                                                  │
 │  app        window: sidebar, conversation, composer, calls       │
 │  app-state  session that the window reads and writes             │
@@ -179,8 +165,7 @@ It never sees your password: the Microsoft session stays in the sign-in browser 
                                   ▼
 ┌─ Hidden browser page on teams.cloud.microsoft, own profile ──────┐
 │                                                                  │
-│  Windows        embedded WebView2 (crate webview)                │
-│  Linux, macOS   your browser, headless, over a pipe (browser)    │
+│  macOS, Linux   your browser, headless, over a pipe (browser)    │
 │                                                                  │
 └─────────────────────────────────┬────────────────────────────────┘
                                   │
@@ -194,7 +179,7 @@ It never sees your password: the Microsoft session stays in the sign-in browser 
 <details>
 <summary><b>Sign-in and tokens</b></summary>
 
-1. A hidden browser page loads Teams web with its own profile. On Windows this is WebView2, so single sign-on with the Windows account usually just works. On Linux, an identity broker on the session bus (Intune broker or Himmelblau) provides SSO, so device-based conditional access passes.
+1. A hidden browser page loads Teams web with its own profile. On Linux, an identity broker on the session bus (Intune broker or Himmelblau) provides SSO, so device-based conditional access passes.
 2. If Teams asks for a login, the login window shows itself. Afterwards the page stays parked in the background.
 3. A small script (`crates/session/assets/fetch.js`) picks the matching token from the page's MSAL cache and refreshes it when needed.
 4. Rust sends the requests itself and keeps access tokens in memory only, never logged. The Microsoft session persists in the sign-in browser profile: its MSAL cache is on disk and its cache-key cookie is kept for 90 days (`crates/session/src/msal_key.rs`). `TEAMS_PAGE_FETCH=1` sends everything through the page instead.
@@ -251,7 +236,6 @@ Google Calendar refresh tokens use the OS keyring, keyed by account id; access t
 | `graph` | Typed Microsoft Graph client with batching and paging |
 | `chatsvc` | Teams chat service: Trouter realtime, pins, folders, receipts |
 | `session` | `Transport` trait, CDP session, in-page fetch |
-| `webview` | Hidden WebView2 host (Windows only) |
 | `browser` | Chrome lifecycle and watchdog for the CDP transport |
 | `cli` | `teams-probe`, a read-only end-to-end check |
 
@@ -282,7 +266,6 @@ Building a macOS `.app` requires the Xcode Command Line Tools and [rustup](https
 | Task | Command |
 |---|---|
 | Tests | `cargo test` |
-| Windows `.exe` from WSL or Linux | `scripts/build-windows.sh crates/app teams` |
 | macOS `.app` for Apple Silicon | `scripts/build-macos.sh crates/app teams` |
 | macOS `.app` for Intel Macs (unsupported source build) | `MACOS_TARGET=x86_64-apple-darwin scripts/build-macos.sh crates/app teams` |
 | Linux packages in `dist/release` (deb and rpm need [nfpm](https://nfpm.goreleaser.com)) | `packaging/linux/package.sh` |

@@ -5,6 +5,7 @@ mod context;
 mod desktop_sessions;
 mod inbox;
 mod invocation;
+mod openrouter; // Fork
 mod parse;
 mod profile;
 mod runner;
@@ -25,6 +26,9 @@ pub use invocation::{
     linux_path, open_session_invocation, resume_invocation, supports_resume,
     version_check_invocation, wsl_path, wsl_stop_invocation, wsl_unc_distro,
 };
+pub use openrouter::{
+    ModelReasoning, PINNED_MODELS, is_openrouter, pinned_available, reasoning_support,
+}; // Fork
 pub use parse::{OutputParser, RunEvent, parse_line};
 pub use profile::{AgentBackend, AgentProfile, Environment, OutputFormat};
 pub use runner::{

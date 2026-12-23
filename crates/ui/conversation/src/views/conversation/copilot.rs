@@ -18,9 +18,8 @@ use crate::views::widgets::symbol;
 
 pub const COPILOT_PANE_TAG: &str = "shell/islands/copilot";
 const COPILOT_SCROLL_DIVIDER: &str = "shell/islands/copilot/divider-scroll";
-const COPILOT_NAME: &str = "Copilot";
+const FALLBACK_NAME: &str = "Assistant";
 const GREETING: &str = "conversation.copilot.greeting";
-const LOGO_ASSET: &str = "symbols/copilot_color.svg";
 const LOCAL_ICON: &str = "smart_toy";
 const LOGO_BUTTON: f32 = 18.;
 const LOGO_TITLE: f32 = 20.;
@@ -80,12 +79,13 @@ impl ConversationView {
 
     pub(super) fn copilot_button(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
         self.copilot_chat_id()?;
+        // Fork: the pane runs only on a native agent, never Microsoft Copilot.
+        crate::agents::local_writer(cx)?;
         let open = self.copilot.open;
-        let local = crate::agents::local_writer(cx).is_some();
         let label = self.copilot_label(cx);
         Some(
             Button::new("copilot-toggle")
-                .child(identity_mark(local, LOGO_BUTTON, theme::text_muted()))
+                .child(identity_mark(LOGO_BUTTON, theme::text_muted()))
                 .ghost()
                 .size(px(BUTTON_SIZE))
                 .rounded(px(8.))
@@ -187,35 +187,12 @@ impl ConversationView {
             .detach();
             return;
         }
-        let Some(engine) = self.app.read(cx).engine.clone() else {
-            self.settle_copilot(
-                generation,
-                index,
-                Err(unavailable_message(&writer_display_name(cx))),
-                cx,
-            );
-            return;
-        };
-        let receiver = runtime::spawn(async move { engine.ask_copilot(&chat_id, &prompt).await });
-        cx.spawn(async move |this, cx| {
-            let answer = match receiver.await {
-                Ok(Ok(text)) => Ok(text),
-                Ok(Err(error)) => Err(format!(
-                    "{failed} {}",
-                    error
-                        .to_string()
-                        .split(" (https://")
-                        .next()
-                        .unwrap_or_default()
-                )),
-                Err(error) => Err(format!("{failed} {error}")),
-            };
-            this.update(cx, |this, cx| {
-                this.settle_copilot(generation, index, answer, cx)
-            })
-            .ok();
-        })
-        .detach();
+        self.settle_copilot(
+            generation,
+            index,
+            Err(unavailable_message(&writer_display_name(cx))),
+            cx,
+        );
     }
 
     fn settle_copilot(
@@ -244,7 +221,7 @@ impl ConversationView {
             return None;
         }
         self.copilot_chat_id()?;
-        let local = crate::agents::local_writer(cx).is_some();
+        crate::agents::local_writer(cx)?;
         let name = writer_display_name(cx);
         let busy = self
             .copilot
@@ -363,7 +340,7 @@ impl ConversationView {
                                     h_flex()
                                         .gap(px(8.))
                                         .items_center()
-                                        .child(identity_mark(local, LOGO_TITLE, theme::text()))
+                                        .child(identity_mark(LOGO_TITLE, theme::text()))
                                         .child(
                                             div()
                                                 .text_size(px(15.))
@@ -398,7 +375,7 @@ impl ConversationView {
 fn writer_display_name(cx: &App) -> String {
     crate::agents::local_writer(cx)
         .map(|profile| profile.name)
-        .unwrap_or_else(|| COPILOT_NAME.to_owned())
+        .unwrap_or_else(|| FALLBACK_NAME.to_owned())
 }
 
 fn working_message(name: &str) -> String {
@@ -410,18 +387,15 @@ fn failed_answer(name: &str) -> String {
 }
 
 fn unavailable_message(name: &str) -> String {
-    tr_with("conversation.copilot.unavailable", &[("name", name)])
+    format!(
+        "{} {}",
+        failed_answer(name),
+        tr("composer.rewrite.switch_hint")
+    )
 }
 
-fn identity_mark(local: bool, size: f32, color: Hsla) -> AnyElement {
-    if local {
-        symbol(LOCAL_ICON, size, color).into_any_element()
-    } else {
-        img(LOGO_ASSET)
-            .size(px(size))
-            .flex_none()
-            .into_any_element()
-    }
+fn identity_mark(size: f32, color: Hsla) -> AnyElement {
+    symbol(LOCAL_ICON, size, color).into_any_element()
 }
 
 fn prompt_bubble(prompt: &str) -> Div {

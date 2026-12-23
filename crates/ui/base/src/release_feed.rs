@@ -21,8 +21,8 @@ use crate::updater::UpdatePaths;
 
 pub const FIRST_CHECK_DELAY: Duration = Duration::from_secs(60);
 pub const CHECK_INTERVAL: Duration = Duration::from_secs(6 * 60 * 60);
-const RELEASES_URL: &str =
-    "https://api.github.com/repos/danieldaeschle/rusty-teams/releases?per_page=10";
+// Fork: updates come from this fork's releases, not upstream's.
+const RELEASES_URL: &str = "https://api.github.com/repos/hra42/rusty-teams/releases?per_page=10";
 /// The release asset this platform installs, and the magic bytes it must start with.
 #[cfg(test)]
 fn asset_suffix_for(os: &str, arch: &str) -> &'static str {
@@ -30,6 +30,8 @@ fn asset_suffix_for(os: &str, arch: &str) -> &'static str {
         ("windows", "aarch64") => "-windows-arm64.exe",
         ("windows", _) => "-windows-amd64.exe",
         ("linux", _) => "-linux-amd64",
+        ("macos", "aarch64") => "-macos-arm64.zip", // Fork
+        ("macos", _) => "-macos-x86_64.zip",
         _ => "-unsupported",
     }
 }
@@ -44,11 +46,17 @@ const EXECUTABLE_MAGIC: &[u8] = b"MZ";
 const ASSET_SUFFIX: &str = "-linux-amd64";
 #[cfg(target_os = "linux")]
 const EXECUTABLE_MAGIC: &[u8] = b"\x7fELF";
-/// macOS and any other target still compile. The suffix matches no release asset,
-/// so the feed stays idle. macOS updates by replacing the `.app`, not a Mach-O in place.
-#[cfg(not(any(windows, target_os = "linux")))]
+// Fork: macOS installs the signed `.app` zip (see `mac_update`).
+#[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+const ASSET_SUFFIX: &str = "-macos-arm64.zip";
+#[cfg(all(target_os = "macos", not(target_arch = "aarch64")))]
+const ASSET_SUFFIX: &str = "-macos-x86_64.zip";
+#[cfg(target_os = "macos")]
+const EXECUTABLE_MAGIC: &[u8] = b"PK\x03\x04";
+/// Any other target still compiles. The suffix matches no release asset, so the feed stays idle.
+#[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
 const ASSET_SUFFIX: &str = "-unsupported";
-#[cfg(not(any(windows, target_os = "linux")))]
+#[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
 const EXECUTABLE_MAGIC: &[u8] = b"\0unsupported";
 const PARTIAL_SUFFIX: &str = ".partial";
 const DOWNLOAD_CHUNK: usize = 64 * 1024;
@@ -139,7 +147,7 @@ pub fn is_newer(tag: &str, running_tag: &str) -> bool {
     )
 }
 
-const RELEASE_PAGE: &str = "https://github.com/danieldaeschle/rusty-teams/releases/tag/";
+const RELEASE_PAGE: &str = "https://github.com/hra42/rusty-teams/releases/tag/"; // Fork
 
 /// The GitHub page for one tag. Installs that must not replace themselves open this.
 pub fn release_page_url(tag: &str) -> String {
@@ -242,7 +250,7 @@ fn signature_asset(release: &Release, asset: &ReleaseAsset, suffix: &str) -> Opt
         .map(|candidate| candidate.browser_download_url.clone())
 }
 
-async fn download_asset(
+pub(crate) async fn download_asset(
     client: &HttpClient,
     asset: &ReleaseAsset,
     partial: &Path,
@@ -706,6 +714,8 @@ mod tests {
             "windows"
         } else if cfg!(target_os = "linux") {
             "linux"
+        } else if cfg!(target_os = "macos") {
+            "macos"
         } else {
             "other"
         };
@@ -759,7 +769,7 @@ mod tests {
     fn the_release_page_is_the_tag_url() {
         assert_eq!(
             release_page_url("v0.5.0"),
-            "https://github.com/danieldaeschle/rusty-teams/releases/tag/v0.5.0"
+            "https://github.com/hra42/rusty-teams/releases/tag/v0.5.0"
         );
     }
 

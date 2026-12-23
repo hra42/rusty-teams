@@ -86,6 +86,10 @@ pub fn set_enabled(enabled: bool, cx: &mut App) {
 
 /// Flatpak updates through the package. A build without a release tag does not look.
 pub fn checks_releases() -> bool {
+    // Fork: only macOS updates itself. Linux and Windows never look for releases.
+    if !cfg!(target_os = "macos") {
+        return false;
+    }
     if app_base::updater::updates_disabled() {
         return false;
     }
@@ -106,7 +110,12 @@ fn installed_release() -> Option<&'static str> {
     {
         crate::linux_install::updatable_release()
     }
-    #[cfg(not(target_os = "linux"))]
+    // Fork: a signed, writable Burrow.app replaces itself (`app_base::mac_update`).
+    #[cfg(target_os = "macos")]
+    {
+        app_base::version::release_tag().filter(|_| app_base::mac_update::updatable())
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     {
         None
     }
@@ -169,6 +178,8 @@ pub fn start(cx: &mut App) {
         return;
     }
     ensure_state(cx);
+    #[cfg(target_os = "macos")]
+    app_base::mac_update::clean_leftovers(); // Fork
     if let Some(running_tag) = installed_release()
         && let Some(tag) = staged_update(running_tag)
     {
@@ -198,7 +209,8 @@ pub fn check(manual: bool, cx: &mut App) {
     if !checks_releases() {
         return;
     }
-    if !app_base::release_signature::required() {
+    // Fork: macOS checks Apple's signature and notarization instead of a release key.
+    if !app_base::release_signature::required() && !cfg!(target_os = "macos") {
         check_notice(manual, cx);
         return;
     }
@@ -333,10 +345,17 @@ fn show_when_window_is_open(cx: &mut App) {
 }
 
 fn download(update: AvailableUpdate, cx: &mut App) {
-    let Some(paths) = updater::current_paths() else {
-        return;
-    };
     let progress = Arc::new(AtomicU64::new(0));
+    // Fork: macOS stages a whole `.app`, not a single binary.
+    #[cfg(target_os = "macos")]
+    let task = app_base::mac_update::download(update.clone(), progress.clone(), cx);
+    #[cfg(not(target_os = "macos"))]
+    let task = {
+        let Some(paths) = updater::current_paths() else {
+            return;
+        };
+        release_feed::download_update(update.clone(), paths, progress.clone(), cx)
+    };
     set_stage(
         Stage::Downloading {
             update: update.clone(),
@@ -344,7 +363,6 @@ fn download(update: AvailableUpdate, cx: &mut App) {
         },
         cx,
     );
-    let task = release_feed::download_update(update.clone(), paths, progress, cx);
     cx.spawn(async move |cx| {
         let redraw = cx.spawn(async move |cx| {
             loop {
@@ -375,6 +393,20 @@ fn download(update: AvailableUpdate, cx: &mut App) {
 }
 
 fn restart(cx: &mut App) {
+    #[cfg(target_os = "macos")]
+    {
+        // Fork
+        match app_base::mac_update::install_and_relaunch() {
+            Ok(()) => cx.quit(),
+            Err(error) => set_stage(Stage::Failed { error, retry: None }, cx),
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    restart_binary(cx);
+}
+
+#[cfg_attr(target_os = "macos", allow(dead_code))]
+fn restart_binary(cx: &mut App) {
     let Some(paths) = updater::current_paths() else {
         return;
     };
