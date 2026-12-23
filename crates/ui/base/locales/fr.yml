@@ -43,7 +43,7 @@ common:
   unknown: "Inconnu"
 notice:
   generic_detail: "Un problème est survenu : %{detail}"
-  refused_org_no_sign_in: "%{name} demande une connexion que Rusty Teams ne peut pas encore afficher ici, votre organisation d'accueil est donc ouverte"
+  refused_org_no_sign_in: "%{name} demande une connexion que Burrow ne peut pas encore afficher ici, votre organisation d'accueil est donc ouverte"
   refused_org: "La connexion à %{name} ne s'est pas terminée, votre organisation d'accueil est donc ouverte. Repassez sur %{name} pour réessayer."
   personal_status_unavailable: "Pas encore disponible sur Teams Free personnel : statut non modifié"
   personal_reaction_unavailable: "Pas encore disponible sur Teams Free personnel : réaction non envoyée"
@@ -294,8 +294,8 @@ settings:
     os_sso: "Se connecter avec le compte Windows"
     os_sso_detail: "Désactivé : Microsoft demande quel compte utiliser. S'applique à la prochaine connexion"
     open_in_background: "Ouvrir l'application en arrière-plan"
-    teams_links: "Ouvrir les liens Teams dans Rusty Teams"
-    teams_links_detail: "Les liens de réunion et de conversation d'autres applications s'ouvrent ici. L'activation ouvre les paramètres Windows, où vous choisissez Rusty Teams pour les liens MSTEAMS"
+    teams_links: "Ouvrir les liens Teams dans Burrow"
+    teams_links_detail: "Les liens de réunion et de conversation d'autres applications s'ouvrent ici. L'activation ouvre les paramètres Windows, où vous choisissez Burrow pour les liens MSTEAMS"
     reopen_last_view: "Reprendre là où vous en étiez"
     reopen_last_view_detail: "Ouvre la dernière conversation, le dernier canal ou le dernier affichage au démarrage. Désactivé, l'application démarre sur Conversation. S'applique uniquement à cette organisation"
     show_in_tray: "Afficher l'icône dans la zone de notification"
@@ -370,7 +370,7 @@ settings:
     schedule_error: "Impossible d’enregistrer la pause hebdomadaire."
     turn_off_all: Désactiver toutes les notifications
     turn_off_all_detail: "Aucune bannière, notification du bureau, son, sonnerie, rappel de réunion ni clignotement de la barre des tâches. Les pastilles de messages non lus restent"
-    in_app_only: Afficher les notifications uniquement dans Rusty Teams
+    in_app_only: Afficher les notifications uniquement dans Burrow
     in_app_only_detail: "Les cartes apparaissent dans le coin de la fenêtre principale, sans fenêtre propre ni notification du bureau. Visibles seulement tant que la fenêtre est à l’écran"
     flash_taskbar: "Flasher la barre des tâches lors de la réception des notifications"
     flash_taskbar_detail: "Pour les nouveaux messages, jusqu'à ce que vous ouvriez la fenêtre"
@@ -415,8 +415,8 @@ settings:
     settings_file_invalid: "Non valide dans %{path}, la valeur par défaut est utilisée : %{keys}"
     settings_file_unreadable: "Impossible de lire %{path}. Les derniers paramètres restent utilisés jusqu'à sa correction."
     color_scheme: Jeu de couleurs
-    color_scheme_detail: Les couleurs de Rusty Teams
-    color_scheme_detail_custom: "Les couleurs de Rusty Teams. Ajoutez vos propres schémas sous forme de fichiers .toml dans %{path}"
+    color_scheme_detail: Les couleurs de Burrow
+    color_scheme_detail_custom: "Les couleurs de Burrow. Ajoutez vos propres schémas sous forme de fichiers .toml dans %{path}"
     theme: Thème
     theme_detail: "Le thème à utiliser pour Teams"
     theme_detail_locked_light: Ce jeu de couleurs est toujours clair. Le contraste élevé s’applique toujours
@@ -426,12 +426,12 @@ settings:
     theme_dark: Sombre
     theme_high_contrast: Contraste élevé
     font: Police
-    font_detail: Police de Rusty Teams
+    font_detail: Police de Burrow
     font_teams: Police Teams
     font_system: Police système
     language:
       title: Langue
-      detail: Langue de Rusty Teams et de l'interface
+      detail: Langue de Burrow et de l'interface
       follow_system: Suivre le système
     region:
       title: Région
@@ -552,7 +552,7 @@ settings:
     not_installed: "Non installé"
     note_direct: "Les agents et la commande « teams » ne voient que ce qui est autorisé ici. Sans vérification, ils envoient en votre nom."
     note_review: "Les agents et la commande « teams » ne voient que ce qui est autorisé ici. Ils n'envoient jamais : c'est vous qui envoyez."
-    off: "Désactivé : les agents et la commande « teams » ne peuvent pas joindre Rusty Teams"
+    off: "Désactivé : les agents et la commande « teams » ne peuvent pas joindre Burrow"
     out_of_date: "Obsolète - Mettre à jour"
     port: "Port"
     port_detail: "Seul cet ordinateur peut se connecter"
@@ -586,7 +586,7 @@ settings:
     recent_sends: "Envois récents sans vérification sur cet appareil"
     review_off: "Désactivé : les agents envoient et réagissent immédiatement, en votre nom"
     review_on: "Carte au-dessus de la zone de rédaction, note sous un message. Vous décidez"
-    running: "Les agents et la commande « teams » de cet ordinateur peuvent joindre Rusty Teams"
+    running: "Les agents et la commande « teams » de cet ordinateur peuvent joindre Burrow"
     selected: "Sélectionné"
     server: "Accès local"
     token: "Jeton"
@@ -683,8 +683,8 @@ notify:
   delivery_app: "Bannières dans l’application."
   delivery_system: "Notifications système activées. Envoyez un test pour vérifier."
   delivery_off: "Notifications désactivées. Le test ignore les règles de messages."
-  delivery_bundle: "Ouvrez Rusty Teams.app installée pour les notifications système."
-  delivery_denied: "Notifications bloquées. Autorisez Rusty Teams dans Réglages Système → Notifications."
+  delivery_bundle: "Ouvrez Burrow.app installée pour les notifications système."
+  delivery_denied: "Notifications bloquées. Autorisez Burrow dans Réglages Système → Notifications."
   delivery_accepted: "macOS a accepté la notification. Concentration peut masquer les bannières."
   delivery_error: "Échec de la notification macOS. Vérifiez Réglages Système → Notifications."
   badge_test: "Pastille de l’icône"
@@ -718,8 +718,8 @@ notify:
   sent_picture: "A envoyé une image"
   ends_current_call: "Accepter met fin à l'appel en cours"
 install:
-  title: Installer Rusty Teams ?
-  body: "Placer Rusty Teams dans %{folder} et l'ajouter au menu des applications ?"
+  title: Installer Burrow ?
+  body: "Placer Burrow dans %{folder} et l'ajouter au menu des applications ?"
   move: Installer
   not_now: Pas maintenant
   dont_ask: Ne plus demander
@@ -729,7 +729,7 @@ install:
   menu_title: Menu des applications
   installed_detail: "Installé dans %{folder}"
   other_copy_detail: "Une autre version est installée dans %{folder}"
-  not_installed_detail: Non installé. Installer place Rusty Teams dans le menu des applications
+  not_installed_detail: Non installé. Installer place Burrow dans le menu des applications
   replace: Remplacer par cette version
   remove: Retirer
   ask_on_start: "Demander d'installer au démarrage"
@@ -745,17 +745,17 @@ install:
   nightly_updates_detail: "Proposer aussi les versions nightly et préversions"
   nightly_updates_stay_detail: "Reste sur cette version jusqu'à la sortie d'une version stable plus récente"
   update_available_title: Mise à jour disponible
-  update_available_body: "Rusty Teams %{version} est disponible. Votre version : %{current}."
+  update_available_body: "Burrow %{version} est disponible. Votre version : %{current}."
   update_now: Mettre à jour
   update_downloading: "Téléchargement de %{version}… %{percent} %"
   hide: Masquer
   update_ready_title: Mise à jour prête
-  update_ready_body: "%{version} est téléchargé. Redémarrez Rusty Teams pour terminer la mise à jour."
-  update_ready_body_macos: "%{version} est téléchargé. Redémarrez Rusty Teams pour terminer la mise à jour. macOS demandera de nouveau les autorisations pour le microphone, la caméra et l'écran après la mise à jour."
+  update_ready_body: "%{version} est téléchargé. Redémarrez Burrow pour terminer la mise à jour."
+  update_ready_body_macos: "%{version} est téléchargé. Redémarrez Burrow pour terminer la mise à jour. macOS demandera de nouveau les autorisations pour le microphone, la caméra et l'écran après la mise à jour."
   later: Plus tard
   restart_now: Redémarrer maintenant
   open_release: Ouvrir la version
-  up_to_date: Rusty Teams est à jour
+  up_to_date: Burrow est à jour
   update_failed: "La recherche de mises à jour a échoué : %{detail}"
   download_failed: "Le téléchargement de la mise à jour a échoué : %{detail}"
 calls:
@@ -1708,7 +1708,10 @@ agents:
     session_folder: "Dossier de sessions"
     session_folder_hint: "Le dossier de configuration de l'agent, par exemple ~/.claude-work pour un profil Claude lancé avec CLAUDE_CONFIG_DIR. ~ et les chemins relatifs partent du dossier personnel de l'agent."
     write_with: Écrire avec
-    rewrite_hint: "Réécrit dans la zone de rédaction et dans le panneau de l'assistant de conversation. Microsoft Copilot nécessite une licence."
+    rewrite_hint: "Réécrit dans la zone de rédaction et dans le panneau de l'assistant de conversation."
+    reasoning: "Raisonnement"
+    reasoning_hint: "Niveaux pris en charge par ce modèle, d'après OpenRouter."
+    reasoning_default: "Valeur par défaut du modèle"
     answer_with: "Répondre avec %{name}"
     new_action: Nouvelle action
     custom_agent: Agent personnalisé
@@ -1777,7 +1780,7 @@ agents:
 auth:
   sign_in: Se connecter
   splash:
-    starting: Démarrage de Rusty Teams
+    starting: Démarrage de Burrow
     signing_in: Connexion
     opening_browser: Ouverture du navigateur pour la connexion…
     awaiting_browser: "Connectez-vous à Teams dans la fenêtre de navigateur qui s'est ouverte"
@@ -3205,7 +3208,7 @@ channel_dialog:
   layout: "Disposition du canal"
   posts_detail: "Donnez un titre à la publication. Les réponses s’affichent dessous."
   threads_detail: "Écrivez en bas et ouvrez les réponses dans un volet latéral."
-  layout_private: "Ce canal est privé. Seuls les canaux standard permettent de changer de disposition dans Rusty Teams."
+  layout_private: "Ce canal est privé. Seuls les canaux standard permettent de changer de disposition dans Burrow."
   layout_read_only: "Disposition verrouillée en lecture seule."
   layout_offline: "Reconnectez-vous à Teams pour modifier la disposition."
   layout_partial: "Détails enregistrés. La disposition n’a pas été confirmée. Actualisez le canal avant de réessayer."
@@ -3921,7 +3924,7 @@ agent_api:
   not_in_contacts: "%{name} (ne figure pas dans vos contacts)"
 errors:
   app:
-    runs_without_window: "Rusty Teams s'exécute sans fenêtre sur cet ordinateur. Quittez-le d'abord (teams app quit), puis redémarrez-le."
+    runs_without_window: "Burrow s'exécute sans fenêtre sur cet ordinateur. Quittez-le d'abord (teams app quit), puis redémarrez-le."
   gifs_disabled: "Les GIF sont désactivés par l'organisation"
   core:
     cannot_write: "impossible d'écrire le fichier : %{error}"
@@ -4007,7 +4010,7 @@ errors:
     delivery_failed: "échec de la remise : %{error}"
     exited_with_code: "terminé avec le code %{code}"
   browser:
-    no_window: "ce démarrage n'ouvre pas de fenêtre de connexion. Démarrez une fois Rusty Teams avec une fenêtre"
+    no_window: "ce démarrage n'ouvre pas de fenêtre de connexion. Démarrez une fois Burrow avec une fenêtre"
     no_browser: "aucun navigateur sur %{endpoint}"
     chrome_not_found: "Chrome introuvable : %{error}"
     environment: "impossible de lire l'environnement Windows : %{error}"

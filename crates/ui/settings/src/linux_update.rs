@@ -213,6 +213,10 @@ pub fn set_nightly(enabled: bool, cx: &mut App) {
 /// Single-file Flatpak bundles have no repository URL for `flatpak update`, so
 /// they check releases and open the release page instead of self-updating.
 pub fn checks_releases() -> bool {
+    // Fork: only macOS updates itself. Linux and Windows never look for releases.
+    if !cfg!(target_os = "macos") {
+        return false;
+    }
     if app_base::updater::updates_disabled() {
         return false;
     }
@@ -227,9 +231,10 @@ fn installed_release() -> Option<&'static str> {
     {
         crate::linux_install::updatable_release()
     }
+    // Fork: a signed, writable Burrow.app replaces itself (`app_base::mac_update`).
     #[cfg(target_os = "macos")]
     {
-        updater::self_update_allowed().then(app_base::version::running_release)
+        app_base::version::release_tag().filter(|_| app_base::mac_update::updatable())
     }
     #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     {
@@ -308,6 +313,8 @@ pub fn start(cx: &mut App) {
         return;
     }
     ensure_state(cx);
+    #[cfg(target_os = "macos")]
+    app_base::mac_update::clean_leftovers(); // Fork
     if let Some(running_tag) = installed_release()
         && let Some(tag) = staged_update(running_tag, nightly(cx))
     {
@@ -337,7 +344,8 @@ pub fn check(manual: bool, cx: &mut App) {
     if !checks_releases() {
         return;
     }
-    if !app_base::release_signature::required() {
+    // Fork: macOS checks Apple's signature and notarization instead of a release key.
+    if !app_base::release_signature::required() && !cfg!(target_os = "macos") {
         check_notice(manual, cx);
         return;
     }
@@ -485,10 +493,19 @@ fn show_when_window_is_open(cx: &mut App) {
 }
 
 fn download(update: AvailableUpdate, cx: &mut App) {
-    let Some(paths) = updater::current_paths() else {
-        return;
-    };
     let progress = Arc::new(AtomicU64::new(0));
+    // Fork: macOS stages a whole `.app`, not a single binary.
+    #[cfg(target_os = "macos")]
+    let task = app_base::mac_update::download(update.clone(), progress.clone(), cx);
+    #[cfg(not(target_os = "macos"))]
+    let (task, check_paths) = {
+        let Some(paths) = updater::current_paths() else {
+            return;
+        };
+        let task =
+            release_feed::download_update(update.clone(), paths.clone(), progress.clone(), cx);
+        (task, paths)
+    };
     set_stage(
         Stage::Downloading {
             update: update.clone(),
@@ -496,9 +513,6 @@ fn download(update: AvailableUpdate, cx: &mut App) {
         },
         cx,
     );
-    let check_paths = paths.clone();
-    let verify_paths = paths.clone();
-    let task = release_feed::download_update(update.clone(), paths, progress, cx);
     cx.spawn(async move |cx| {
         let redraw = cx.spawn(async move |cx| {
             loop {
@@ -508,6 +522,9 @@ fn download(update: AvailableUpdate, cx: &mut App) {
         });
         let result = task.await;
         drop(redraw);
+        #[cfg(not(target_os = "macos"))]
+        let verify_paths = check_paths.clone();
+        #[cfg(not(target_os = "macos"))]
         let staged_valid = if result.is_ok() {
             cx.background_spawn(async move { updater::check(&verify_paths) })
                 .await
@@ -516,6 +533,18 @@ fn download(update: AvailableUpdate, cx: &mut App) {
         };
         cx.update(|cx| {
             match result {
+                // Fork: `mac_update` has verified the app and holds it. The folder upstream stages
+                // in belongs to Rusty Teams, so it is left alone.
+                #[cfg(target_os = "macos")]
+                Ok(()) => {
+                    if !tag_allowed(&update.tag, update.prerelease, cx) {
+                        set_stage(Stage::Idle, cx);
+                        close_tracked_dialog(cx);
+                        return;
+                    }
+                    set_stage(Stage::Ready(update.tag), cx);
+                }
+                #[cfg(not(target_os = "macos"))]
                 Ok(()) => {
                     let discarded = discard_unallowed_staged(cx);
                     if discarded || !tag_allowed(&update.tag, update.prerelease, cx) {
@@ -557,6 +586,20 @@ fn restart(cx: &mut App) {
     if in_call(cx) || matches!(stage(cx), Stage::Installing) {
         return;
     }
+    #[cfg(target_os = "macos")]
+    {
+        // Fork
+        match app_base::mac_update::install_and_relaunch() {
+            Ok(()) => cx.quit(),
+            Err(error) => set_stage(Stage::Failed { error, retry: None }, cx),
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    restart_binary(cx);
+}
+
+#[cfg_attr(target_os = "macos", allow(dead_code))]
+fn restart_binary(cx: &mut App) {
     let Some(paths) = updater::current_paths() else {
         return;
     };
@@ -740,11 +783,8 @@ fn build_dialog(dialog: Dialog, window: &mut Window, cx: &mut App) -> Dialog {
             )
         }
         Stage::Ready(tag) => {
-            let body_key = if cfg!(target_os = "macos") {
-                "install.update_ready_body_macos"
-            } else {
-                "install.update_ready_body"
-            };
+            // Fork: Burrow is signed by one team, so macOS keeps its permissions over an update.
+            let body_key = "install.update_ready_body";
             (
                 tr("install.update_ready_title"),
                 tr_args(body_key, &args("version", tag)),

@@ -558,7 +558,9 @@ pub fn self_update_allowed() -> bool {
     #[cfg(target_os = "macos")]
     {
         // Releases carry no app for Intel, those copies point at the release page.
-        return cfg!(target_arch = "aarch64")
+        // Fork: `mac_update` installs updates, never this path, also in a build with a release key.
+        return !crate::mac_update::REPLACES_UPSTREAM
+            && cfg!(target_arch = "aarch64")
             && std::env::current_exe()
                 .is_ok_and(|executable| macos_update_allowed(&executable, is_dir_writable));
     }

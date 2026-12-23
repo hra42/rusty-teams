@@ -535,7 +535,7 @@ impl HelpView {
                 tr("settings.help.open_issue"),
                 tr_with(
                     "settings.help.open_issue_detail",
-                    &[("repository", app_base::repository::REPOSITORY)],
+                    &[("repository", app_base::repository::ISSUES_REPOSITORY)],
                 ),
                 text_button("settings-help-issue", tr("settings.help.open_issue_button")).on_click(
                     cx.listener(move |this, _, _, cx| {

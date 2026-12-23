@@ -43,7 +43,7 @@ common:
   unknown: "Неизвестно"
 notice:
   generic_detail: "Что-то пошло не так: %{detail}"
-  refused_org_no_sign_in: "%{name} запрашивает вход, который Rusty Teams пока не может здесь отобразить, поэтому открыта ваша домашняя организация"
+  refused_org_no_sign_in: "%{name} запрашивает вход, который Burrow пока не может здесь отобразить, поэтому открыта ваша домашняя организация"
   refused_org: "Вход в %{name} не завершился, поэтому открыта ваша домашняя организация. Переключитесь на %{name} еще раз, чтобы повторить попытку."
   personal_status_unavailable: "Пока недоступно в личной версии Teams Free: статус не изменён"
   personal_reaction_unavailable: "Пока недоступно в личной версии Teams Free: реакция не отправлена"
@@ -294,8 +294,8 @@ settings:
     os_sso: "Вход с учетной записью Windows"
     os_sso_detail: "Откл.: Microsoft спрашивает, какую учетную запись использовать. Действует со следующего входа"
     open_in_background: "Открывать приложение на заднем плане"
-    teams_links: "Открывать ссылки Teams в Rusty Teams"
-    teams_links_detail: "Ссылки на собрания и чаты из других приложений открываются здесь. При включении откроются параметры Windows, где нужно выбрать Rusty Teams для ссылок MSTEAMS"
+    teams_links: "Открывать ссылки Teams в Burrow"
+    teams_links_detail: "Ссылки на собрания и чаты из других приложений открываются здесь. При включении откроются параметры Windows, где нужно выбрать Burrow для ссылок MSTEAMS"
     reopen_last_view: "Открывать место, где вы остановились"
     reopen_last_view_detail: "Открывает при запуске приложения последний чат, канал или вид. Если выключено, открывается «Чат». Применяется только к этой организации"
     show_in_tray: Показывать значок в области уведомлений
@@ -370,7 +370,7 @@ settings:
     schedule_error: "Не удалось сохранить еженедельную паузу."
     turn_off_all: Отключить все уведомления
     turn_off_all_detail: "Без всплывающих уведомлений, уведомлений рабочего стола, звуков, сигнала звонка, напоминаний о собраниях и мигания панели задач. Индикаторы непрочитанных сообщений остаются"
-    in_app_only: Показывать уведомления только внутри Rusty Teams
+    in_app_only: Показывать уведомления только внутри Burrow
     in_app_only_detail: "Карточки появляются в углу главного окна, без отдельных окон и уведомлений на рабочем столе. Видны только пока окно на экране"
     flash_taskbar: "Мигание панели задач при получении уведомлений"
     flash_taskbar_detail: "При новых сообщениях, пока вы не откроете окно"
@@ -415,8 +415,8 @@ settings:
     settings_file_invalid: "Недопустимо в %{path}, используется значение по умолчанию: %{keys}"
     settings_file_unreadable: "Не удалось прочитать %{path}. Последние настройки действуют, пока файл не исправлен."
     color_scheme: Цветовая схема
-    color_scheme_detail: Цвета, используемые в Rusty Teams
-    color_scheme_detail_custom: "Цвета, используемые в Rusty Teams. Свои схемы добавляйте как файлы .toml в %{path}"
+    color_scheme_detail: Цвета, используемые в Burrow
+    color_scheme_detail_custom: "Цвета, используемые в Burrow. Свои схемы добавляйте как файлы .toml в %{path}"
     theme: Тема
     theme_detail: "Тема, используемая для Teams"
     theme_detail_locked_light: Эта цветовая схема всегда светлая. Высокая контрастность по-прежнему применяется
@@ -426,12 +426,12 @@ settings:
     theme_dark: Темная
     theme_high_contrast: Высокая контрастность
     font: Шрифт
-    font_detail: Шрифт для Rusty Teams
+    font_detail: Шрифт для Burrow
     font_teams: Шрифт Teams
     font_system: Системный шрифт
     language:
       title: Язык
-      detail: Язык интерфейса и элементов управления Rusty Teams
+      detail: Язык интерфейса и элементов управления Burrow
       follow_system: Как в системе
     region:
       title: Регион
@@ -552,7 +552,7 @@ settings:
     not_installed: "Не установлено"
     note_direct: "Агенты и команда «teams» видят только то, что разрешено здесь. Без проверки они отправляют от вашего имени."
     note_review: "Агенты и команда «teams» видят только то, что разрешено здесь. Они никогда не отправляют — отправляете вы."
-    off: "Выключено — агенты и команда «teams» не имеют доступа к Rusty Teams"
+    off: "Выключено — агенты и команда «teams» не имеют доступа к Burrow"
     out_of_date: "Устарело — Обновить"
     port: "Порт"
     port_detail: "Подключиться может только этот компьютер"
@@ -586,7 +586,7 @@ settings:
     recent_sends: "Недавние отправки без проверки на этом устройстве"
     review_off: "Выключено: агенты сразу отправляют и реагируют от вашего имени"
     review_on: "Карточка над полем ввода, примечание под сообщением. Решаете вы"
-    running: "Агенты и команда «teams» на этом компьютере имеют доступ к Rusty Teams"
+    running: "Агенты и команда «teams» на этом компьютере имеют доступ к Burrow"
     selected: "Выбрано"
     server: "Локальный доступ"
     token: "Токен"
@@ -683,8 +683,8 @@ notify:
   delivery_app: "Сообщения используют баннеры внутри приложения."
   delivery_system: "Выбраны системные уведомления. Отправьте тест, чтобы проверить доставку."
   delivery_off: "Уведомления отключены. Тест отправляется в обход правил сообщений."
-  delivery_bundle: "Откройте установленное приложение Rusty Teams.app, чтобы использовать системные уведомления."
-  delivery_denied: "Уведомления заблокированы. Разрешите их для Rusty Teams в Системных настройках → Уведомления."
+  delivery_bundle: "Откройте установленное приложение Burrow.app, чтобы использовать системные уведомления."
+  delivery_denied: "Уведомления заблокированы. Разрешите их для Burrow в Системных настройках → Уведомления."
   delivery_accepted: "macOS приняла последнее уведомление. Режим фокусирования может скрывать баннеры."
   delivery_error: "macOS не смогла принять последнее уведомление. Проверьте Системные настройки → Уведомления."
   badge_test: "Индикатор на значке приложения"
@@ -718,8 +718,8 @@ notify:
   sent_picture: "Отправлено изображение"
   ends_current_call: "Принятие завершит текущий звонок"
 install:
-  title: Установить Rusty Teams?
-  body: "Поместить Rusty Teams в %{folder} и добавить в меню приложений?"
+  title: Установить Burrow?
+  body: "Поместить Burrow в %{folder} и добавить в меню приложений?"
   move: Установить
   not_now: Не сейчас
   dont_ask: "Больше не спрашивать"
@@ -729,7 +729,7 @@ install:
   menu_title: Меню приложений
   installed_detail: "Установлено в %{folder}"
   other_copy_detail: "В %{folder} установлена другая сборка"
-  not_installed_detail: Не установлено. Установка помещает Rusty Teams в меню приложений
+  not_installed_detail: Не установлено. Установка помещает Burrow в меню приложений
   replace: Заменить этой сборкой
   remove: Удалить
   ask_on_start: Предлагать установку при запуске
@@ -745,17 +745,17 @@ install:
   nightly_updates_detail: "Также предлагать ночные сборки и сборки предварительной версии"
   nightly_updates_stay_detail: "Остается на этой версии, пока не выйдет более новый стабильный релиз"
   update_available_title: Доступно обновление
-  update_available_body: "Доступен Rusty Teams %{version}. У вас %{current}."
+  update_available_body: "Доступен Burrow %{version}. У вас %{current}."
   update_now: Обновить
   update_downloading: "Загрузка %{version}... %{percent}%"
   hide: Скрыть
   update_ready_title: Обновление готово
-  update_ready_body: "Версия %{version} загружена. Перезапустите Rusty Teams, чтобы завершить обновление."
-  update_ready_body_macos: "Версия %{version} загружена. Перезапустите Rusty Teams, чтобы завершить обновление. После обновления macOS снова запросит разрешения для микрофона, камеры и экрана."
+  update_ready_body: "Версия %{version} загружена. Перезапустите Burrow, чтобы завершить обновление."
+  update_ready_body_macos: "Версия %{version} загружена. Перезапустите Burrow, чтобы завершить обновление. После обновления macOS снова запросит разрешения для микрофона, камеры и экрана."
   later: Позже
   restart_now: Перезапустить сейчас
   open_release: Открыть релиз
-  up_to_date: Rusty Teams уже последней версии
+  up_to_date: Burrow уже последней версии
   update_failed: "Не удалось проверить обновления: %{detail}"
   download_failed: "Не удалось загрузить обновление: %{detail}"
 calls:
@@ -1708,7 +1708,10 @@ agents:
     session_folder: "Папка сеансов"
     session_folder_hint: "Папка конфигурации агента, например ~/.claude-work для профиля Claude, запущенного с CLAUDE_CONFIG_DIR. ~ и относительные пути отсчитываются от домашней папки агента."
     write_with: Писать через
-    rewrite_hint: Переписывание в поле ввода и на панели помощника чата. Для Microsoft Copilot нужна лицензия.
+    rewrite_hint: "Переписывание в поле ввода и на панели помощника чата."
+    reasoning: "Рассуждение"
+    reasoning_hint: "Уровни, которые поддерживает эта модель, по данным OpenRouter."
+    reasoning_default: "По умолчанию для модели"
     answer_with: "Отвечать через %{name}"
     new_action: Новое действие
     custom_agent: Пользовательский агент
@@ -1777,7 +1780,7 @@ agents:
 auth:
   sign_in: Войти
   splash:
-    starting: Запуск Rusty Teams
+    starting: Запуск Burrow
     signing_in: Вход
     opening_browser: Открытие браузера для входа...
     awaiting_browser: Войдите в Teams в открывшемся окне браузера
@@ -3205,7 +3208,7 @@ channel_dialog:
   layout: "Макет канала"
   posts_detail: "Создайте запись с темой. Ответы появятся под ней."
   threads_detail: "Пишите внизу и открывайте ответы на боковой панели."
-  layout_private: "Это закрытый канал. Rusty Teams меняет макет только в стандартных каналах."
+  layout_private: "Это закрытый канал. Burrow меняет макет только в стандартных каналах."
   layout_read_only: "В режиме чтения макет менять нельзя."
   layout_offline: "Для смены макета подключитесь к Teams снова."
   layout_partial: "Сведения сохранены. Макет не подтверждён. Обновите канал перед повторной попыткой."
@@ -3921,7 +3924,7 @@ agent_api:
   not_in_contacts: "%{name} (нет в ваших контактах)"
 errors:
   app:
-    runs_without_window: "Rusty Teams работает на этом компьютере без окна. Сначала завершите его (teams app quit), затем запустите снова."
+    runs_without_window: "Burrow работает на этом компьютере без окна. Сначала завершите его (teams app quit), затем запустите снова."
   gifs_disabled: "GIF отключены организацией"
   core:
     cannot_write: "не удалось записать файл: %{error}"
@@ -4007,7 +4010,7 @@ errors:
     delivery_failed: "не удалось доставить: %{error}"
     exited_with_code: "завершился с кодом %{code}"
   browser:
-    no_window: "этот запуск не открывает окно для входа. Запустите Rusty Teams один раз с окном"
+    no_window: "этот запуск не открывает окно для входа. Запустите Burrow один раз с окном"
     no_browser: "нет браузера на %{endpoint}"
     chrome_not_found: "Chrome не найден: %{error}"
     environment: "не удается прочитать переменные среды Windows: %{error}"

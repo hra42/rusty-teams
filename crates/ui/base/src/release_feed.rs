@@ -281,7 +281,7 @@ fn signature_asset(release: &Release, asset: &ReleaseAsset, suffix: &str) -> Opt
         .map(|candidate| candidate.browser_download_url.clone())
 }
 
-async fn download_asset(
+pub(crate) async fn download_asset(
     client: &HttpClient,
     asset: &ReleaseAsset,
     partial: &Path,

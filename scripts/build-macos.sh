@@ -4,10 +4,14 @@
 # Wraps it in a .app bundle (icon, Info.plist) and zips that for distribution.
 # The published artifact is the `.app` zip. There is no in-app Mach-O swap.
 #
-# Optional signing / notarization when Apple credentials are present:
+# Optional signing / notarization when Apple credentials are present (fork: done by
+# scripts/macos/sign-and-notarize.sh, which lists every variable; see docs/macos-signing.md):
 #   MACOS_CODESIGN_IDENTITY   e.g. "Developer ID Application: …"
-#   MACOS_NOTARY_PROFILE      notarytool keychain profile (from `xcrun notarytool store-credentials`)
-# Without those env vars the .app is ad-hoc signed (fine for local / internal RC).
+#   MACOS_NOTARY_PROFILE      notarytool keychain profile (or an API key / Apple ID, see that script)
+#   MACOS_BUNDLE_ID           bundle identifier, default com.hra42.burrow
+#   MACOS_DMG                 disk image path, default teams-macos.dmg beside the zip
+#   TEAMS_RELEASE_TAG         release tag baked in for the updater, default v<Cargo version>
+# Without MACOS_CODESIGN_IDENTITY the .app is ad-hoc signed (fine for local / internal RC).
 #
 # Usage: scripts/build-macos.sh [crate-dir, default crates/app] [binary-or-example-name, default: the crate's only binary]
 set -euo pipefail
@@ -29,8 +33,14 @@ if ! [[ "$deploymentMajor" =~ ^[0-9]+$ ]] || [ "$deploymentMajor" -lt 14 ]; then
   exit 1
 fi
 export MACOSX_DEPLOYMENT_TARGET="$deploymentTarget"
+# Fork: a signed local build is a release. Bake its tag in (CI tag builds get it from
+# GITHUB_REF_NAME) so the in-app updater looks for newer releases.
+if [ -n "${MACOS_CODESIGN_IDENTITY:-}" ] && [ -z "${TEAMS_RELEASE_TAG:-}" ] && [ -z "${GITHUB_REF_NAME:-}" ]; then
+  TEAMS_RELEASE_TAG="v$(sed -n 's/^version = "\(.*\)"/\1/p' "$repoRoot/Cargo.toml" | head -1)"
+  export TEAMS_RELEASE_TAG
+fi
 export PATH="$HOME/.cargo/bin:$PATH"
-entitlements="$repoRoot/scripts/macos/RustyTeams.entitlements"
+export MACOS_ENTITLEMENTS="${MACOS_ENTITLEMENTS:-$repoRoot/scripts/macos/RustyTeams.entitlements}"
 target="${MACOS_TARGET:-aarch64-apple-darwin}"
 case "$target" in
   aarch64-apple-darwin) machoArch="arm64" ;;
@@ -81,7 +91,7 @@ mkdir -p "$outputDirectory"
 # (detach() only sets a process group, which does not change that), so macOS
 # charges its privacy requests to this bundle. Without the key, a passkey
 # sign-in (phone over Bluetooth) makes TCC abort the browser.
-app="$outputDirectory/Rusty Teams.app"
+app="$outputDirectory/Burrow.app" # Fork: own name
 binary="$(basename "$output")"
 version="$(sed -n 's/^version = "\(.*\)"/\1/p' "$repoRoot/Cargo.toml" | head -1)"
 rm -rf "$app"
@@ -130,41 +140,21 @@ bash "$repoRoot/scripts/macos/generate-app-plist.sh" \
 # otherwise ad-hoc sign the bundle so the CodeDirectory is bound to Info.plist
 # (CFBundleIdentifier) instead of leaving the arm64 binary linker-signed (which
 # breaks TCC matching on Apple Silicon).
+# Fork: Developer ID signing, notarization and stapling live in one script that also
+# signs an already built .app (e.g. a CI artifact).
 if [ -n "${MACOS_CODESIGN_IDENTITY:-}" ]; then
-  echo "codesign with $MACOS_CODESIGN_IDENTITY"
-  if [ -f "$app/Contents/Frameworks/libonnxruntime.dylib" ]; then
-    codesign --force --options runtime --timestamp \
-      --sign "$MACOS_CODESIGN_IDENTITY" \
-      "$app/Contents/Frameworks/libonnxruntime.dylib"
-  fi
-  codesign --force --options runtime --timestamp \
-    --entitlements "$entitlements" \
-    --sign "$MACOS_CODESIGN_IDENTITY" \
-    "$app/Contents/MacOS/$binary"
-  codesign --force --options runtime --timestamp \
-    --entitlements "$entitlements" \
-    --sign "$MACOS_CODESIGN_IDENTITY" \
-    "$app"
-  codesign --verify --deep --strict --verbose=2 "$app"
+  MACOS_DMG="${MACOS_DMG:-$outputDirectory/teams-macos.dmg}" \
+    "$repoRoot/scripts/macos/sign-and-notarize.sh" "$app" "$outputDirectory/teams-macos.zip"
 else
+  # Ad-hoc sign the bundle so the CodeDirectory is bound to Info.plist (CFBundleIdentifier)
+  # instead of leaving the arm64 binary linker-signed (which breaks TCC matching on Apple Silicon).
   echo "codesign ad-hoc (-)"
   if [ -f "$app/Contents/Frameworks/libonnxruntime.dylib" ]; then
     codesign --force --sign - "$app/Contents/Frameworks/libonnxruntime.dylib"
   fi
   codesign --force --sign - "$app"
   codesign --verify --deep --strict --verbose=2 "$app"
-fi
-
-# ditto keeps the bundle intact (plain zip would not); the result is the .app release asset.
-ditto -c -k --keepParent "$app" "$outputDirectory/teams-macos.zip"
-
-if [ -n "${MACOS_CODESIGN_IDENTITY:-}" ] && [ -n "${MACOS_NOTARY_PROFILE:-}" ]; then
-  echo "notarize with profile $MACOS_NOTARY_PROFILE"
-  xcrun notarytool submit "$outputDirectory/teams-macos.zip" \
-    --keychain-profile "$MACOS_NOTARY_PROFILE" \
-    --wait
-  xcrun stapler staple "$app"
-  # Re-zip after staple so the published .app zip carries the ticket.
+  # ditto keeps the bundle intact (plain zip would not); the result is the .app release asset.
   ditto -c -k --keepParent "$app" "$outputDirectory/teams-macos.zip"
 fi
 

@@ -43,7 +43,7 @@ common:
   unknown: "未知"
 notice:
   generic_detail: "發生錯誤：%{detail}"
-  refused_org_no_sign_in: "%{name} 要求進行 Rusty Teams 目前無法顯示的登入步驟，因此維持開啟您的主要組織"
+  refused_org_no_sign_in: "%{name} 要求進行 Burrow 目前無法顯示的登入步驟，因此維持開啟您的主要組織"
   refused_org: "未完成 %{name} 的登入，因此維持開啟您的主要組織。請再次切換至 %{name} 以重試。"
   personal_status_unavailable: "個人版 Teams Free 尚未支援：狀態未變更"
   personal_reaction_unavailable: "個人版 Teams Free 尚未支援：未傳送心情回應"
@@ -294,8 +294,8 @@ settings:
     os_sso: "使用 Windows 帳戶登入"
     os_sso_detail: "關閉後，Microsoft 會詢問要使用哪個帳戶。從下次登入起生效"
     open_in_background: "在背景開啟應用程式"
-    teams_links: "在 Rusty Teams 中開啟 Teams 連結"
-    teams_links_detail: "其他應用程式中的會議和聊天連結會在此開啟。開啟後會顯示 Windows 設定，請在其中為 MSTEAMS 連結選擇 Rusty Teams"
+    teams_links: "在 Burrow 中開啟 Teams 連結"
+    teams_links_detail: "其他應用程式中的會議和聊天連結會在此開啟。開啟後會顯示 Windows 設定，請在其中為 MSTEAMS 連結選擇 Burrow"
     reopen_last_view: "重新開啟上次停留的位置"
     reopen_last_view_detail: "啟動應用程式時開啟上次的聊天、頻道或檢視。關閉時預設從「聊天」開始。僅套用於這個組織"
     show_in_tray: 在系統匣顯示圖示
@@ -399,7 +399,7 @@ settings:
     show_preview: "顯示郵件預覽"
     channel_mentions: "頻道 @提及"
     everyone_mentions: "聊天室中所有人 @提及"
-    in_app_only: "僅在 Rusty Teams 內顯示通知"
+    in_app_only: "僅在 Burrow 內顯示通知"
     in_app_only_detail: "卡片會顯示在主視窗的角落，不會開啟個別視窗，也沒有桌面通知。只有視窗顯示在螢幕上時才看得到"
     personal_mentions: "個人 @提及"
     show_preview_detail: "關閉時僅顯示「新訊息」"
@@ -415,8 +415,8 @@ settings:
     settings_file_invalid: "%{path} 中的下列值無效，已使用預設值：%{keys}"
     settings_file_unreadable: "無法讀取 %{path}。在檔案更正之前，會繼續使用上次的設定。"
     color_scheme: 配色方案
-    color_scheme_detail: Rusty Teams 使用的色彩風格
-    color_scheme_detail_custom: "Rusty Teams 使用的色彩風格。也可在 %{path} 新增自己的 .toml 檔案"
+    color_scheme_detail: Burrow 使用的色彩風格
+    color_scheme_detail_custom: "Burrow 使用的色彩風格。也可在 %{path} 新增自己的 .toml 檔案"
     theme: 佈景主題
     theme_detail: "Teams 使用的佈景主題"
     theme_detail_locked_light: 此配色方案一律為淺色。高對比仍然適用
@@ -426,12 +426,12 @@ settings:
     theme_dark: 深色
     theme_high_contrast: 高對比
     font: 字型
-    font_detail: Rusty Teams 使用的字型
+    font_detail: Burrow 使用的字型
     font_teams: Teams 字型
     font_system: 系統字型
     language:
       title: 語言
-      detail: Rusty Teams 介面與控制項使用的語言
+      detail: Burrow 介面與控制項使用的語言
       follow_system: 跟隨系統
     region:
       title: 地區
@@ -552,7 +552,7 @@ settings:
     not_installed: "尚未安裝"
     note_direct: "代理程式與「teams」命令只看得到此處允許的範圍；未開啟審核時會以您的身分直接傳送。"
     note_review: "代理程式與「teams」命令只看得到此處允許的範圍，永遠不會擅自傳送——必須由您確認。"
-    off: "已關閉 - 代理程式與「teams」命令無法連線至 Rusty Teams"
+    off: "已關閉 - 代理程式與「teams」命令無法連線至 Burrow"
     out_of_date: "已有新版本 - 更新"
     port: "連接埠"
     port_detail: "僅限這台電腦連線"
@@ -586,7 +586,7 @@ settings:
     recent_sends: "最近在此裝置上未經審核傳送的內容"
     review_off: "關閉：代理程式會以您的身分立即傳送訊息與心情回應"
     review_on: "在撰寫區上方顯示卡片、訊息下方顯示提示，由您決定"
-    running: "這台電腦上的代理程式與「teams」命令可以連線至 Rusty Teams"
+    running: "這台電腦上的代理程式與「teams」命令可以連線至 Burrow"
     selected: "已選取"
     server: "本機存取"
     token: "權杖"
@@ -683,8 +683,8 @@ notify:
   delivery_app: "使用應用程式內的橫幅。"
   delivery_system: "已選取系統通知。請傳送測試通知。"
   delivery_off: "通知已關閉。測試會略過訊息規則。"
-  delivery_bundle: "請開啟已安裝的 Rusty Teams.app 以使用系統通知。"
-  delivery_denied: "通知已封鎖。請在系統設定 → 通知中允許 Rusty Teams。"
+  delivery_bundle: "請開啟已安裝的 Burrow.app 以使用系統通知。"
+  delivery_denied: "通知已封鎖。請在系統設定 → 通知中允許 Burrow。"
   delivery_accepted: "macOS 已接受通知。專注模式可能會隱藏橫幅。"
   delivery_error: "macOS 無法接受通知。請檢查系統設定 → 通知。"
   badge_test: "應用程式圖示標記"
@@ -718,8 +718,8 @@ notify:
   sent_picture: "傳送了一張圖片"
   ends_current_call: "接受會結束目前的通話"
 install:
-  title: 要安裝 Rusty Teams 嗎？
-  body: "要將 Rusty Teams 放入 %{folder} 並加入應用程式選單嗎？"
+  title: 要安裝 Burrow 嗎？
+  body: "要將 Burrow 放入 %{folder} 並加入應用程式選單嗎？"
   move: 安裝
   not_now: 稍後再說
   dont_ask: "不要再詢問"
@@ -729,7 +729,7 @@ install:
   menu_title: 應用程式選單
   installed_detail: "已安裝於 %{folder}"
   other_copy_detail: "%{folder} 中已安裝另一個版本"
-  not_installed_detail: 尚未安裝。安裝會將 Rusty Teams 加入應用程式選單
+  not_installed_detail: 尚未安裝。安裝會將 Burrow 加入應用程式選單
   replace: 以此版本取代
   remove: 移除
   ask_on_start: 啟動時詢問是否安裝
@@ -745,17 +745,17 @@ install:
   nightly_updates_detail: "同時提供 Nightly 與搶先版更新"
   nightly_updates_stay_detail: "在更新的穩定版本發佈前，將維持目前版本"
   update_available_title: 有可用的更新
-  update_available_body: "已有 Rusty Teams %{version} 可供更新。您目前的版本為 %{current}。"
+  update_available_body: "已有 Burrow %{version} 可供更新。您目前的版本為 %{current}。"
   update_now: 立即更新
   update_downloading: "正在下載 %{version}... %{percent}%"
   hide: 隱藏
   update_ready_title: 更新已就緒
-  update_ready_body: "%{version} 已下載完成。請重新啟動 Rusty Teams 以完成更新。"
-  update_ready_body_macos: "%{version} 已下載完成。請重新啟動 Rusty Teams 以完成更新。更新後 macOS 將重新要求麥克風、相機與螢幕權限。"
+  update_ready_body: "%{version} 已下載完成。請重新啟動 Burrow 以完成更新。"
+  update_ready_body_macos: "%{version} 已下載完成。請重新啟動 Burrow 以完成更新。更新後 macOS 將重新要求麥克風、相機與螢幕權限。"
   later: 稍後
   restart_now: 立即重新啟動
   open_release: 開啟發佈頁面
-  up_to_date: Rusty Teams 已是最新版本
+  up_to_date: Burrow 已是最新版本
   update_failed: "檢查更新失敗：%{detail}"
   download_failed: "下載更新失敗：%{detail}"
 calls:
@@ -1708,7 +1708,10 @@ agents:
     session_folder: "工作階段資料夾"
     session_folder_hint: "代理程式的設定資料夾，例如以 CLAUDE_CONFIG_DIR 啟動的 Claude 設定檔所用的 ~/.claude-work。~ 和相對路徑都從代理程式的主資料夾開始。"
     write_with: 協作寫作模型
-    rewrite_hint: 在撰寫方塊與聊天助理列中改寫文字。Microsoft Copilot 需具備對應授權。
+    rewrite_hint: 在撰寫方塊與聊天助理列中改寫文字。
+    reasoning: "推理"
+    reasoning_hint: "此模型支援的等級，取自 OpenRouter。"
+    reasoning_default: "模型預設值"
     answer_with: "使用 %{name} 回覆"
     new_action: 新增動作
     custom_agent: 自訂代理程式
@@ -1777,7 +1780,7 @@ agents:
 auth:
   sign_in: 登入
   splash:
-    starting: 正在啟動 Rusty Teams
+    starting: 正在啟動 Burrow
     signing_in: 正在登入
     opening_browser: 正在開啟瀏覽器以進行登入…
     awaiting_browser: 請在開啟的瀏覽器視窗中登入 Teams
@@ -3205,7 +3208,7 @@ channel_dialog:
   layout: "頻道版面配置"
   posts_detail: "張貼有主旨的貼文，在下方閱讀回覆。"
   threads_detail: "在底部聊天，在側邊面板查看回覆。"
-  layout_private: "這是私人頻道。Rusty Teams 僅支援變更標準頻道的版面配置。"
+  layout_private: "這是私人頻道。Burrow 僅支援變更標準頻道的版面配置。"
   layout_read_only: "唯讀模式下無法變更版面配置。"
   layout_offline: "請重新連線至 Teams 以變更版面配置。"
   layout_partial: "詳細資料已儲存。無法確認版面配置。請重新整理頻道後再試一次。"
@@ -3921,7 +3924,7 @@ agent_api:
   not_in_contacts: "%{name}（不在您的聯絡人清單中）"
 errors:
   app:
-    runs_without_window: "Rusty Teams 正在此電腦上以無視窗方式執行。請先結束（teams app quit），然後重新啟動。"
+    runs_without_window: "Burrow 正在此電腦上以無視窗方式執行。請先結束（teams app quit），然後重新啟動。"
   gifs_disabled: "組織已停用 GIF 功能"
   core:
     cannot_write: "無法寫入檔案：%{error}"
@@ -4007,7 +4010,7 @@ errors:
     delivery_failed: "傳遞失敗：%{error}"
     exited_with_code: "結束代碼為 %{code}"
   browser:
-    no_window: "此次啟動不會開啟登入視窗。請先以有視窗的方式啟動一次 Rusty Teams"
+    no_window: "此次啟動不會開啟登入視窗。請先以有視窗的方式啟動一次 Burrow"
     no_browser: "%{endpoint} 上找不到瀏覽器"
     chrome_not_found: "找不到 Chrome：%{error}"
     environment: "無法讀取 Windows 環境設定：%{error}"

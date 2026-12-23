@@ -506,8 +506,8 @@ mod keys {
                         state.copilot_licence = licence;
                         state.copilot_refused = refused;
                     };
-                    let copilot = account == TestAccount::Work && licence.unwrap_or(!refused);
-                    assert_eq!(offered(false, &set), copilot, "{at}");
+                    // Fork: the Copilot licence never counts.
+                    assert!(!offered(false, &set), "{at}");
                     assert!(offered(true, &set), "own agent, {at}");
                     let demo = |state: &mut AppState| {
                         set(state);

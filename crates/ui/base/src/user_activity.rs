@@ -14,6 +14,9 @@ const SAMPLE_INTERVAL: Duration = Duration::from_secs(15);
 pub const AWAY_AFTER_MINUTES: [u64; 5] = [5, 15, 30, 60, 120];
 const AWAY_AFTER_KEY: &str = "away_after_minutes";
 const NEVER: &str = "never";
+/// Fork: "Show me as Away after" starts on Never, so Teams never turns the user Away (yellow) on
+/// its own. A status the user picks (Busy, Do not disturb, Appear away, ...) still applies.
+const ALWAYS_ACTIVE: bool = true;
 
 pub struct UserInput {
     origin: Instant,
@@ -170,7 +173,8 @@ fn track_with(
 }
 
 /// Local database, one value per account for every org: there is one input tracker per app.
-/// Teams has no such setting; its time is the default (ADR 0066).
+/// Teams has no such setting; its time is upstream's default (ADR 0066).
+/// Fork: without a choice the user is never shown as Away, see `ALWAYS_ACTIVE`.
 pub fn load_away_after(store: &store::Store) -> Option<Duration> {
     let value = store.meta(AWAY_AFTER_KEY).ok().flatten();
     parse_away_after(value.as_deref())
@@ -195,7 +199,7 @@ fn parse_away_after(value: Option<&str>) -> Option<Duration> {
             }
             _ => Some(IDLE_AFTER),
         },
-        None => Some(IDLE_AFTER),
+        None => (!ALWAYS_ACTIVE).then_some(IDLE_AFTER),
     }
 }
 
@@ -335,13 +339,13 @@ mod tests {
 
     #[test]
     fn a_saved_away_time_reads_back_and_odd_values_fall_back() {
-        assert_eq!(parse_away_after(None), Some(IDLE_AFTER));
+        assert_eq!(parse_away_after(None), None); // Fork
         assert_eq!(parse_away_after(Some("never")), None);
         assert_eq!(parse_away_after(Some("60")), Some(seconds(60 * 60)));
         assert_eq!(parse_away_after(Some("7")), Some(IDLE_AFTER));
         assert_eq!(parse_away_after(Some("soon")), Some(IDLE_AFTER));
         let store = store::Store::open_in_memory().unwrap();
-        assert_eq!(load_away_after(&store), Some(IDLE_AFTER));
+        assert_eq!(load_away_after(&store), None); // Fork
         save_away_after(&store, Some(seconds(120 * 60)));
         assert_eq!(load_away_after(&store), Some(seconds(120 * 60)));
         save_away_after(&store, None);

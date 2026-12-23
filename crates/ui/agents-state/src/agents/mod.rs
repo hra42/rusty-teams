@@ -48,19 +48,20 @@ pub fn runs_handle(cx: &App) -> Option<Entity<AgentRuns>> {
         .map(|handle| handle.0.clone())
 }
 
-/// Chat profile for «Write with», or `None` when Microsoft Copilot is selected.
+/// Chat profile for «Write with». Fork: Microsoft Copilot is never used, so with no
+/// choice (or a stale one) the first chat agent writes; `None` only when there is none.
 pub fn local_writer(cx: &App) -> Option<AgentProfile> {
-    runs_handle(cx)?
-        .read(cx)
-        .settings()
+    let settings = runs_handle(cx)?.read(cx).settings();
+    settings
         .write_with_profile()
+        .or_else(|| settings.agents.iter().find(|agent| agent.is_chat()))
         .cloned()
 }
 
 /// Whether somebody can answer in the chat's Copilot pane and "Write with": the user's own
-/// agent, or Copilot when the account has it.
+/// agent. Fork: never Microsoft Copilot; demo mode keeps its canned answers.
 pub fn writer_available(state: &AppState, cx: &App) -> bool {
-    local_writer(cx).is_some() || state.copilot_available()
+    local_writer(cx).is_some() || state.mode.demo
 }
 
 pub fn agents_enabled(cx: &App) -> bool {

@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 
 use crate::diagnostics;
 use crate::os_version;
-use crate::repository::{REPOSITORY, repository_url};
+use crate::repository::ISSUES_REPOSITORY; // Fork
 use crate::version;
 
 pub const SUPPORT_BUNDLES_DIR: &str = "support-bundles";
@@ -344,8 +344,7 @@ pub struct SupportBundlePaths {
 
 pub fn issue_url(client: &ClientInfo, bundle: &SupportBundlePaths) -> String {
     format!(
-        "{}?title={}&body={}",
-        repository_url("issues/new"),
+        "https://github.com/{ISSUES_REPOSITORY}/issues/new?title={}&body={}",
         encode_query(issue_title()),
         encode_query(&issue_body(client, bundle))
     )
@@ -417,7 +416,7 @@ pub fn install_panic_diagnostics_hook() {
 
 pub fn readme_text() -> String {
     format!(
-        "Attach the files in this folder to a GitHub issue on {REPOSITORY}.\n\
+        "Attach the files in this folder to a GitHub issue on {ISSUES_REPOSITORY}.\n\
          The app store, cookies, and tokens are not included. Names, addresses and links are\n\
          replaced, but look through the files first: a name can still be in them.\n"
     )
@@ -521,7 +520,9 @@ mod tests {
             folder_name: "support-20260101T000000Z".into(),
         };
         let url = issue_url(&info, &bundle);
-        assert!(url.starts_with(&repository_url("issues/new")));
+        assert!(url.starts_with(&format!(
+            "https://github.com/{ISSUES_REPOSITORY}/issues/new"
+        )));
         assert!(url.contains("title=Bug%20report"));
         assert!(url.contains("body="));
         assert!(url.contains("support-20260101T000000Z"));

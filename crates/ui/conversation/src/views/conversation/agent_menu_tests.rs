@@ -154,6 +154,8 @@ fn message_menus_offer_only_actions_whose_agent_exists(cx: &mut TestAppContext) 
     let _guard = crate::i18n::locale_test_lock();
     let (chat, mut cx) = AgentChat::open(cx);
     let cx = &mut cx;
+    // Fork: the default command-line agents are dropped on load.
+    chat.change_settings(cx, |settings| *settings = AgentSettings::default());
     let (claude, copilot) = cx.update(|_, cx| {
         let settings = runs_handle(cx).unwrap().read(cx).settings().clone();
         (

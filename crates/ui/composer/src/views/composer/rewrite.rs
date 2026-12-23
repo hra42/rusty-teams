@@ -11,9 +11,7 @@ use gpui_kit::component::tooltip::PopupTriggerTooltip as _;
 use gpui_kit::component::{h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
-use teams_core::{
-    ComposeAction, ComposeAdjustment, Draft, MentionInput, OBJECT_MARK, TABLE_MARK, html_to_spans,
-};
+use teams_core::{ComposeAction, ComposeAdjustment, Draft, MentionInput, OBJECT_MARK, TABLE_MARK};
 
 use super::{COMPOSER_BUTTON_SIZE, COMPOSER_ICON_SIZE, Composer};
 use crate::active_locale::localized_input;
@@ -31,7 +29,6 @@ pub const REWRITE_UNDO_TAG: &str = "composer-copilot-undo";
 pub const REWRITE_REDO_TAG: &str = "composer-copilot-redo";
 pub const ADJUST_MENU_TAG: &str = "composer-copilot-adjust-menu";
 pub const ADJUST_CHIP_TAG: &str = "composer-copilot-adjust";
-const BUTTON_LABEL: &str = "composer.rewrite.button";
 const REWRITE_SYSTEM: &str = "You rewrite a Teams chat draft. Reply with only the new message text. Keep the meaning. Do not add a preamble. Write in the same language as the draft.";
 const ADJUST_LABEL: &str = "composer.rewrite.adjust";
 const ROW_RADIUS: f32 = 8.;
@@ -41,13 +38,11 @@ const TOOL_ICON: f32 = 16.;
 const LENGTH_ADJUSTMENTS: usize = 2;
 const CUSTOM_PLACEHOLDER: &str = "composer.rewrite.custom_placeholder";
 const DISCLAIMER: &str = "composer.rewrite.disclaimer";
-const COPILOT_NAME: &str = "Copilot";
-const BUTTON_ICON: &str = "auto_fix_high";
-const LOCAL_BUTTON_ICON: &str = "smart_toy";
+const FALLBACK_NAME: &str = "Assistant"; // Fork
+const BUTTON_ICON: &str = "smart_toy";
 const PANEL_WIDTH: f32 = 600.;
 const ADJUST_MENU_WIDTH: f32 = 200.;
 const BUTTON_MIN_COMPOSER_WIDTH: f32 = 320.;
-const UNLICENSED_ANSWER: &str = "Unauthorized";
 const DEMO_DELAY: std::time::Duration = std::time::Duration::from_millis(700);
 
 #[derive(Default)]
@@ -88,10 +83,8 @@ enum Choice {
 impl Composer {
     pub(super) fn rewrite_available(&self, cx: &App) -> bool {
         let state = self.app.read(cx);
-        let can_answer = state.mode.demo || state.engine.is_some() || local_writer(cx).is_some();
         (self.editing.as_ref()).is_none_or(|edit| edit.scheduled.is_none())
-            && can_answer
-            // An open panel keeps its button while it says why Copilot does not answer.
+            // An open panel keeps its button while it says why nobody answers.
             && (self.rewrite.open || crate::agents::writer_available(state, cx))
             && self
                 .conversation_id
@@ -114,12 +107,10 @@ impl Composer {
             return None;
         }
         let open = self.rewrite.open;
-        let writer = local_writer(cx);
-        let local = writer.is_some();
-        let tooltip = writer
-            .as_ref()
-            .map(|profile| tr_with("composer.rewrite.with", &[("name", profile.name.as_str())]))
-            .unwrap_or_else(|| tr(BUTTON_LABEL).to_owned());
+        let tooltip = tr_with(
+            "composer.rewrite.with",
+            &[("name", writer_display_name(cx).as_str())],
+        );
         Some(
             div()
                 .id("composer-copilot")
@@ -137,11 +128,7 @@ impl Composer {
                 .hover(|button| button.bg(theme::popup_hover()))
                 .popup_trigger_tooltip_text(open, tooltip)
                 .child(symbol(
-                    if local {
-                        LOCAL_BUTTON_ICON
-                    } else {
-                        BUTTON_ICON
-                    },
+                    BUTTON_ICON,
                     COMPOSER_ICON_SIZE,
                     if open {
                         theme::accent_text()
@@ -218,19 +205,23 @@ impl Composer {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let Some(chat_id) = self.conversation_id.clone() else {
+        if self.conversation_id.is_none() {
             return;
-        };
+        }
         self.rewrite.adjust_menu = false;
         self.rewrite.generation += 1;
         let generation = self.rewrite.generation;
         let asked = self.version(cx);
         let writer = writer_display_name(cx);
         let failed = failed_rewrite(&writer);
+        let demo = self.app.read(cx).mode.demo;
         self.rewrite.failure = if asked.draft.is_blank() {
             Some(empty_draft_message(&writer))
         } else if asked.draft.text().contains([OBJECT_MARK, TABLE_MARK]) {
             Some(text_only_message(&writer))
+        } else if !demo && local_writer(cx).is_none() {
+            // Fork: a native agent writes, never Microsoft Copilot. Demo keeps its canned answer.
+            Some(format!("{failed} {}", tr("composer.rewrite.switch_hint")))
         } else {
             None
         };
@@ -238,11 +229,8 @@ impl Composer {
         if self.rewrite.failure.is_some() {
             return;
         }
-        let user_html = asked.draft.to_html();
         let plain = asked.draft.plain_text();
         self.rewrite.asked = Some(asked);
-        let demo = self.app.read(cx).mode.demo;
-        let engine = self.app.read(cx).engine.clone();
         if !demo && let Some(profile) = local_writer(cx) {
             let instruction = rewrite_instruction(&action, &plain);
             let receiver = runtime::spawn(async move {
@@ -263,38 +251,12 @@ impl Composer {
             .detach();
             return;
         }
-        let receiver = (!demo).then_some(engine).flatten().map(|engine| {
-            runtime::spawn(async move { engine.rewrite_draft(&chat_id, &user_html, action).await })
-        });
         let demo_answer = demo_rewrite(&plain);
         cx.spawn_in(window, async move |this, cx| {
-            let mut refused = false;
-            let answer = match receiver {
-                None => {
-                    cx.background_executor().timer(DEMO_DELAY).await;
-                    Ok(Draft::from_markdown(&demo_answer))
-                }
-                Some(receiver) => match receiver.await {
-                    Ok(Ok(html)) => Ok(Draft::from_spans(&html_to_spans(&html)).trimmed()),
-                    Ok(Err(error)) => {
-                        // An account without a Copilot license gets this answer every time.
-                        refused = error.to_string().ends_with(UNLICENSED_ANSWER);
-                        Err(format!(
-                            "{failed} {error} {}",
-                            tr("composer.rewrite.switch_hint")
-                        ))
-                    }
-                    Err(error) => Err(format!(
-                        "{failed} {error} {}",
-                        tr("composer.rewrite.switch_hint")
-                    )),
-                },
-            };
+            cx.background_executor().timer(DEMO_DELAY).await;
+            let answer = Ok(Draft::from_markdown(&demo_answer));
             this.update_in(cx, |this, window, cx| {
-                if refused {
-                    this.app.update(cx, |state, cx| state.refuse_copilot(cx));
-                }
-                this.take_answer(generation, answer, window, cx);
+                this.take_answer(generation, answer, window, cx)
             })
             .ok();
         })
@@ -666,7 +628,7 @@ fn local_writer(cx: &App) -> Option<agents::AgentProfile> {
 fn writer_display_name(cx: &App) -> String {
     local_writer(cx)
         .map(|profile| profile.name)
-        .unwrap_or_else(|| COPILOT_NAME.to_owned())
+        .unwrap_or_else(|| FALLBACK_NAME.to_owned())
 }
 
 fn working_message(name: &str) -> String {

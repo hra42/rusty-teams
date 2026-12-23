@@ -43,7 +43,7 @@ common:
   unknown: "Neznáme"
 notice:
   generic_detail: "Vyskytla sa chyba: %{detail}"
-  refused_org_no_sign_in: "Organizácia %{name} vyžaduje prihlásenie, ktoré Rusty Teams zatiaľ nedokáže zobraziť, preto je otvorená vaša domovská organizácia."
+  refused_org_no_sign_in: "Organizácia %{name} vyžaduje prihlásenie, ktoré Burrow zatiaľ nedokáže zobraziť, preto je otvorená vaša domovská organizácia."
   refused_org: "Prihlásenie do organizácie %{name} sa nedokončilo, preto je otvorená vaša domovská organizácia. Ak to chcete skúsiť znova, prepnite sa opäť na %{name}."
   personal_status_unavailable: "V osobnom Teams Free zatiaľ nie je dostupné: stav nebol zmenený"
   personal_reaction_unavailable: "V osobnom Teams Free zatiaľ nie je dostupné: reakcia nebola odoslaná"
@@ -294,8 +294,8 @@ settings:
     os_sso: "Prihlásiť sa kontom systému Windows"
     os_sso_detail: "Vypnuté: Microsoft sa opýta, ktoré konto použiť. Platí od ďalšieho prihlásenia"
     open_in_background: "Otvárať aplikáciu v pozadí"
-    teams_links: "Otvárať odkazy Teams v Rusty Teams"
-    teams_links_detail: "Odkazy na schôdze a chaty z iných aplikácií sa otvárajú tu. Po zapnutí sa otvoria nastavenia Windows, kde vyberiete Rusty Teams pre odkazy MSTEAMS"
+    teams_links: "Otvárať odkazy Teams v Burrow"
+    teams_links_detail: "Odkazy na schôdze a chaty z iných aplikácií sa otvárajú tu. Po zapnutí sa otvoria nastavenia Windows, kde vyberiete Burrow pre odkazy MSTEAMS"
     reopen_last_view: "Znovu otvoriť tam, kde ste skončili"
     reopen_last_view_detail: "Pri spustení aplikácie otvorí posledný chat, kanál alebo zobrazenie. Pri vypnutí sa otvorí Chat. Platí iba pre túto organizáciu."
     show_in_tray: Zobraziť ikonu v systémovej oblasti
@@ -399,7 +399,7 @@ settings:
     show_preview: Zobraziť ukážku správy
     channel_mentions: "@zmienky kanála"
     everyone_mentions: "@zmienky všetkých v chate"
-    in_app_only: "Zobrazovať upozornenia iba v Rusty Teams"
+    in_app_only: "Zobrazovať upozornenia iba v Burrow"
     in_app_only_detail: "Karty sa zobrazujú v rohu hlavného okna, bez vlastných okien a bez upozornení na ploche. Vidno ich iba vtedy, keď je okno na obrazovke"
     personal_mentions: "Osobné @zmienky"
     show_preview_detail: "Vypnuté: iba \"Nová správa\""
@@ -415,8 +415,8 @@ settings:
     settings_file_invalid: "Neplatné v %{path}, preto platí predvolená hodnota: %{keys}"
     settings_file_unreadable: "%{path} sa nedá prečítať. Kým sa súbor neopraví, platia posledné nastavenia."
     color_scheme: Farebná schéma
-    color_scheme_detail: Farby používané v aplikácii Rusty Teams
-    color_scheme_detail_custom: "Farby používané v aplikácii Rusty Teams. Vlastné schémy pridáte ako súbory .toml v %{path}"
+    color_scheme_detail: Farby používané v aplikácii Burrow
+    color_scheme_detail_custom: "Farby používané v aplikácii Burrow. Vlastné schémy pridáte ako súbory .toml v %{path}"
     theme: Téma
     theme_detail: "Téma, ktorá sa má používať pre aplikáciu Teams"
     theme_detail_locked_light: Táto farebná schéma je vždy svetlá. Vysoký kontrast stále platí
@@ -426,12 +426,12 @@ settings:
     theme_dark: "Tmavý"
     theme_high_contrast: Vysoký kontrast
     font: Písmo
-    font_detail: Písmo aplikácie Rusty Teams
+    font_detail: Písmo aplikácie Burrow
     font_teams: Písmo Teams
     font_system: Systémové písmo
     language:
       title: Jazyk
-      detail: Jazyk aplikácie Rusty Teams a jej ovládacích prvkov
+      detail: Jazyk aplikácie Burrow a jej ovládacích prvkov
       follow_system: Podľa systému
     region:
       title: Región
@@ -552,7 +552,7 @@ settings:
     not_installed: "Nenainštalované"
     note_direct: "Agenti a príkaz „teams“ vidia iba to, čo je tu povolené. Bez kontroly odosielajú správy vo vašom mene."
     note_review: "Agenti a príkaz „teams“ vidia iba to, čo je tu povolené. Nikdy neodosielajú správy sami – odosielate ich vy."
-    off: "Vypnuté – agenti a príkaz „teams“ nemajú prístup k aplikácii Rusty Teams"
+    off: "Vypnuté – agenti a príkaz „teams“ nemajú prístup k aplikácii Burrow"
     out_of_date: "Neaktuálne – aktualizovať"
     port: "Port"
     port_detail: "Pripojiť sa môže iba tento počítač"
@@ -586,7 +586,7 @@ settings:
     recent_sends: "Nedávno odoslané bez kontroly na tomto zariadení"
     review_off: "Vypnuté: agenti okamžite odosielajú správy a reagujú vo vašom mene"
     review_on: "Karta nad poľom správy, poznámka pod správou. Rozhodujete vy"
-    running: "Agenti a príkaz „teams“ v tomto počítači majú prístup k aplikácii Rusty Teams"
+    running: "Agenti a príkaz „teams“ v tomto počítači majú prístup k aplikácii Burrow"
     selected: "Vybraté"
     server: "Lokálny prístup"
     token: "Token"
@@ -683,8 +683,8 @@ notify:
   delivery_app: "Bannery v aplikácii."
   delivery_system: "Vybraté systémové upozornenia. Odošlite test."
   delivery_off: "Upozornenia sú vypnuté. Test obíde pravidlá správ."
-  delivery_bundle: "Systémové upozornenia vyžadujú nainštalovanú aplikáciu Rusty Teams.app."
-  delivery_denied: "Upozornenia sú blokované. Povoľte Rusty Teams v Systémové nastavenia → Hlásenia."
+  delivery_bundle: "Systémové upozornenia vyžadujú nainštalovanú aplikáciu Burrow.app."
+  delivery_denied: "Upozornenia sú blokované. Povoľte Burrow v Systémové nastavenia → Hlásenia."
   delivery_accepted: "macOS prijal hlásenie. Sústredenie môže skryť bannery."
   delivery_error: "macOS neprijal hlásenie. Skontrolujte Systémové nastavenia → Hlásenia."
   badge_test: "Odznak ikony"
@@ -718,8 +718,8 @@ notify:
   sent_picture: "Odoslal obrázok"
   ends_current_call: "Prijatím sa ukončí aktuálny hovor"
 install:
-  title: Nainštalovať Rusty Teams?
-  body: "Presunúť Rusty Teams do priečinka %{folder} a pridať ho do ponuky aplikácií?"
+  title: Nainštalovať Burrow?
+  body: "Presunúť Burrow do priečinka %{folder} a pridať ho do ponuky aplikácií?"
   move: Inštalovať
   not_now: Teraz nie
   dont_ask: "Znova sa nepýtať"
@@ -729,7 +729,7 @@ install:
   menu_title: Ponuka aplikácií
   installed_detail: "Nainštalované v priečinku %{folder}"
   other_copy_detail: "V priečinku %{folder} je nainštalovaná iná zostava"
-  not_installed_detail: Nie je nainštalované. Inštalácia pridá Rusty Teams do ponuky aplikácií
+  not_installed_detail: Nie je nainštalované. Inštalácia pridá Burrow do ponuky aplikácií
   replace: Nahradiť touto zostavou
   remove: Odstrániť
   ask_on_start: Pri spustení sa opýtať na inštaláciu
@@ -745,17 +745,17 @@ install:
   nightly_updates_detail: "Ponúkať aj zostavenia nightly a predbežné vydania"
   nightly_updates_stay_detail: "Zostane na tejto verzii, kým nevyjde novšie stabilné vydanie"
   update_available_title: Je dostupná aktualizácia
-  update_available_body: "Je dostupná verzia Rusty Teams %{version}. Momentálne používate verziu %{current}."
+  update_available_body: "Je dostupná verzia Burrow %{version}. Momentálne používate verziu %{current}."
   update_now: Aktualizovať
   update_downloading: "Sťahuje sa verzia %{version}... %{percent}%"
   hide: Skryť
   update_ready_title: Aktualizácia je pripravená
-  update_ready_body: "Verzia %{version} je stiahnutá. Reštartujte Rusty Teams a dokončite aktualizáciu."
-  update_ready_body_macos: "Verzia %{version} je stiahnutá. Reštartujte Rusty Teams a dokončite aktualizáciu. Systém macOS po aktualizácii znova požiada o povolenia pre mikrofón, kameru a obrazovku."
+  update_ready_body: "Verzia %{version} je stiahnutá. Reštartujte Burrow a dokončite aktualizáciu."
+  update_ready_body_macos: "Verzia %{version} je stiahnutá. Reštartujte Burrow a dokončite aktualizáciu. Systém macOS po aktualizácii znova požiada o povolenia pre mikrofón, kameru a obrazovku."
   later: Neskôr
   restart_now: Reštartovať teraz
   open_release: Otvoriť vydanie
-  up_to_date: Rusty Teams je aktuálny
+  up_to_date: Burrow je aktuálny
   update_failed: "Kontrola aktualizácií zlyhala: %{detail}"
   download_failed: "Sťahovanie aktualizácie zlyhalo: %{detail}"
 calls:
@@ -1708,7 +1708,10 @@ agents:
     session_folder: "Priečinok relácií"
     session_folder_hint: "Konfiguračný priečinok agenta, napríklad ~/.claude-work pre profil Claude spustený s CLAUDE_CONFIG_DIR. ~ a relatívne cesty začínajú v domovskom priečinku agenta."
     write_with: Písať pomocou
-    rewrite_hint: Prepísať v editore správy a v paneli asistenta chatu. Microsoft Copilot vyžaduje licenciu.
+    rewrite_hint: Prepísať v editore správy a v paneli asistenta chatu.
+    reasoning: "Uvažovanie"
+    reasoning_hint: "Úrovne, ktoré tento model podporuje, podľa OpenRouter."
+    reasoning_default: "Predvolené pre model"
     answer_with: "Odpovedať pomocou %{name}"
     new_action: Nová akcia
     custom_agent: Vlastný agent
@@ -1777,7 +1780,7 @@ agents:
 auth:
   sign_in: Prihlásiť sa
   splash:
-    starting: Spúšťa sa Rusty Teams
+    starting: Spúšťa sa Burrow
     signing_in: Prebieha prihlasovanie
     opening_browser: Otvára sa prehliadač na prihlásenie…
     awaiting_browser: Prihláste sa do Teams v otvorenom okne prehliadača
@@ -3205,7 +3208,7 @@ channel_dialog:
   layout: "Rozloženie kanála"
   posts_detail: "Pridajte príspevok s predmetom a čítajte odpovede pod ním."
   threads_detail: "Píšte dole a otvárajte odpovede na bočnom paneli."
-  layout_private: "Tento kanál je súkromný. Rusty Teams mení rozloženie len v štandardných kanáloch."
+  layout_private: "Tento kanál je súkromný. Burrow mení rozloženie len v štandardných kanáloch."
   layout_read_only: "V režime čítania je rozloženie zamknuté."
   layout_offline: "Ak chcete zmeniť rozloženie, znova sa pripojte k Teams."
   layout_partial: "Podrobnosti uložené. Rozloženie sa nepotvrdilo. Pred ďalším pokusom obnovte kanál."
@@ -3921,7 +3924,7 @@ agent_api:
   not_in_contacts: "%{name} (nie je vo vašich kontaktoch)"
 errors:
   app:
-    runs_without_window: "Rusty Teams beží na tomto počítači bez okna. Najprv ho ukončite (teams app quit) a potom znova spustite."
+    runs_without_window: "Burrow beží na tomto počítači bez okna. Najprv ho ukončite (teams app quit) a potom znova spustite."
   gifs_disabled: "GIF-y sú organizáciou zakázané"
   core:
     cannot_write: "nemožno zapísať súbor: %{error}"
@@ -4007,7 +4010,7 @@ errors:
     delivery_failed: "doručenie zlyhalo: %{error}"
     exited_with_code: "ukončené s kódom %{code}"
   browser:
-    no_window: "toto spustenie neotvára okno na prihlásenie. Spustite Rusty Teams raz s oknom"
+    no_window: "toto spustenie neotvára okno na prihlásenie. Spustite Burrow raz s oknom"
     no_browser: "na adrese %{endpoint} nie je dostupný prehliadač"
     chrome_not_found: "Chrome sa nenašiel: %{error}"
     environment: "nemožno načítať prostredie Windows: %{error}"

@@ -42,7 +42,7 @@ common:
   unknown: Desconocido
 notice:
   generic_detail: "Algo ha ido mal: %{detail}"
-  refused_org_no_sign_in: "%{name} pide un inicio de sesión que Rusty Teams aún no puede mostrar aquí, así que tu organización principal está abierta"
+  refused_org_no_sign_in: "%{name} pide un inicio de sesión que Burrow aún no puede mostrar aquí, así que tu organización principal está abierta"
   refused_org: "El inicio de sesión en %{name} no ha terminado, así que tu organización principal está abierta. Cambia otra vez a %{name} para reintentarlo."
 settings:
   files:
@@ -274,7 +274,7 @@ settings:
     show_preview: Mostrar vista previa del mensaje
   appearance:
     color_scheme: Esquema de colores
-    color_scheme_detail: Los colores de Rusty Teams
+    color_scheme_detail: Los colores de Burrow
     theme: Tema
     theme_detail: "Tema que se va a usar para Teams"
     theme_follow_os: Seguir el tema del sistema operativo
@@ -283,7 +283,7 @@ settings:
     theme_high_contrast: Contraste alto
     language:
       title: Idioma
-      detail: Idioma de Rusty Teams y de los controles
+      detail: Idioma de Burrow y de los controles
       follow_system: Seguir el sistema
     region:
       title: Región
@@ -391,8 +391,8 @@ notify:
   delivery_app: "Banners en la aplicación."
   delivery_system: "Notificaciones del sistema seleccionadas. Envía una prueba."
   delivery_off: "Notificaciones desactivadas. La prueba omite las reglas de mensajes."
-  delivery_bundle: "Abre Rusty Teams.app instalada para usar las notificaciones del sistema."
-  delivery_denied: "Notificaciones bloqueadas. Permite Rusty Teams en Ajustes del Sistema → Notificaciones."
+  delivery_bundle: "Abre Burrow.app instalada para usar las notificaciones del sistema."
+  delivery_denied: "Notificaciones bloqueadas. Permite Burrow en Ajustes del Sistema → Notificaciones."
   delivery_accepted: "macOS aceptó la notificación. Concentración puede ocultar los banners."
   delivery_error: "macOS no aceptó la notificación. Revisa Ajustes del Sistema → Notificaciones."
   badge_test: "Insignia del icono"
@@ -408,8 +408,8 @@ notify:
   join: Unirse
   snooze: Posponer
 install:
-  title: ¿Instalar Rusty Teams?
-  body: "¿Colocar Rusty Teams en %{folder} y añadirlo al menú de aplicaciones?"
+  title: ¿Instalar Burrow?
+  body: "¿Colocar Burrow en %{folder} y añadirlo al menú de aplicaciones?"
   move: Instalar
   not_now: Ahora no
   dont_ask: No volver a preguntar
@@ -419,7 +419,7 @@ install:
   menu_title: Menú de aplicaciones
   installed_detail: "Instalado en %{folder}"
   other_copy_detail: "Hay otra compilación instalada en %{folder}"
-  not_installed_detail: No instalado. Instalar coloca Rusty Teams en el menú de aplicaciones
+  not_installed_detail: No instalado. Instalar coloca Burrow en el menú de aplicaciones
   replace: Sustituir por esta compilación
   remove: Quitar
   ask_on_start: Preguntar si se instala al iniciar
@@ -432,16 +432,16 @@ install:
   auto_updates: Actualizaciones
   auto_updates_detail: Busca versiones nuevas. Una copia instalada se actualiza sola; las demás abren la página de la versión
   update_available_title: Actualización disponible
-  update_available_body: "Rusty Teams %{version} está disponible. Tienes %{current}."
+  update_available_body: "Burrow %{version} está disponible. Tienes %{current}."
   update_now: Actualizar
   update_downloading: "Descargando %{version}... %{percent}%"
   hide: Ocultar
   update_ready_title: Actualización lista
-  update_ready_body: "%{version} se ha descargado. Reinicia Rusty Teams para terminar la actualización."
+  update_ready_body: "%{version} se ha descargado. Reinicia Burrow para terminar la actualización."
   later: Más tarde
   restart_now: Reiniciar ahora
   open_release: Abrir la versión
-  up_to_date: Rusty Teams está actualizado
+  up_to_date: Burrow está actualizado
   update_failed: "La búsqueda de actualizaciones ha fallado: %{detail}"
   download_failed: "La descarga de la actualización ha fallado: %{detail}"
 calls:
@@ -848,7 +848,10 @@ agents:
     agents_header: AGENTES
     actions_header: ACCIONES, EN ESTE ORDEN EN EL MENÚ
     write_with: Escribir con
-    rewrite_hint: Reescribe en el redactor y en el recuadro del asistente del chat. Microsoft Copilot necesita la licencia.
+    rewrite_hint: Reescribe en el redactor y en el recuadro del asistente del chat.
+    reasoning: "Razonamiento"
+    reasoning_hint: "Niveles que admite este modelo, según OpenRouter."
+    reasoning_default: "Predeterminado del modelo"
     answer_with: "Responder con %{name}"
     new_action: Nueva acción
     custom_agent: Agente personalizado
@@ -860,7 +863,7 @@ agents:
 auth:
   sign_in: Iniciar sesión
   splash:
-    starting: Iniciando Rusty Teams
+    starting: Iniciando Burrow
     signing_in: Iniciando sesión
     opening_browser: Abriendo el navegador para iniciar sesión…
     awaiting_browser: Inicia sesión en Teams en la ventana del navegador que se ha abierto
@@ -1201,7 +1204,7 @@ channel_dialog:
   layout: "Diseño del canal"
   posts_detail: "Publica con un asunto y lee las respuestas debajo."
   threads_detail: "Escribe abajo y abre las respuestas en un panel lateral."
-  layout_private: "Este canal es privado. Rusty Teams solo permite cambiar el diseño de canales estándar."
+  layout_private: "Este canal es privado. Burrow solo permite cambiar el diseño de canales estándar."
   layout_read_only: "El diseño está bloqueado en modo de solo lectura."
   layout_offline: "Vuelve a conectarte a Teams para cambiar el diseño."
   layout_partial: "Detalles guardados. No se confirmó el diseño. Actualiza el canal antes de volver a intentarlo."

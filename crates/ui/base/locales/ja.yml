@@ -40,7 +40,7 @@ common:
   unknown: "不明"
 notice:
   generic_detail: "問題が発生しました: %{detail}"
-  refused_org_no_sign_in: "%{name} はまだ Rusty Teams で表示できないサインインを求めているため、ホーム組織を開いています"
+  refused_org_no_sign_in: "%{name} はまだ Burrow で表示できないサインインを求めているため、ホーム組織を開いています"
   refused_org: "%{name} へのサインインが完了しなかったため、ホーム組織を開いています。再試行するには、もう一度 %{name} に切り替えてください。"
   personal_status_unavailable: "個人用 Teams Free ではまだ使えません: 状態は変更されませんでした"
   personal_reaction_unavailable: "個人用 Teams Free ではまだ使えません: リアクションは送信されませんでした"
@@ -271,8 +271,8 @@ settings:
   general:
     auto_start: Teams を自動起動する
     open_in_background: "バックグラウンドでアプリケーションを開く"
-    teams_links: "Teams のリンクを Rusty Teams で開く"
-    teams_links_detail: "他のアプリの会議やチャットのリンクがここで開きます。オンにすると Windows の設定が開くので、MSTEAMS リンクに Rusty Teams を選んでください"
+    teams_links: "Teams のリンクを Burrow で開く"
+    teams_links_detail: "他のアプリの会議やチャットのリンクがここで開きます。オンにすると Windows の設定が開くので、MSTEAMS リンクに Burrow を選んでください"
     reopen_last_view: "前回の続きから開く"
     reopen_last_view_detail: "アプリの起動時に前回のチャット、チャネル、ビューを開きます。オフにするとチャットから始まります。この組織にのみ適用されます"
     show_in_tray: トレイにアイコンを表示する
@@ -345,7 +345,7 @@ settings:
     settings_file_invalid: "%{path} の無効な値には既定値を使用します: %{keys}"
     settings_file_unreadable: "%{path} を読み取れません。修正されるまで最後の設定を使用します。"
     color_scheme: 配色
-    color_scheme_detail: Rusty Teams で使う色
+    color_scheme_detail: Burrow で使う色
     theme: テーマ
     theme_detail: "Teams で使用するテーマ"
     theme_follow_os: "オペレーティング システムのテーマに合わせる"
@@ -354,7 +354,7 @@ settings:
     theme_high_contrast: ハイ コントラスト
     language:
       title: 言語
-      detail: Rusty Teams とコントロールの言語
+      detail: Burrow とコントロールの言語
       follow_system: システムに従う
     region:
       title: 地域
@@ -464,7 +464,7 @@ settings:
     not_installed: "未インストール"
     note_direct: "エージェントと「teams」コマンドはここで許可したものだけを参照できます。確認なしの場合は、あなたとして送信します。"
     note_review: "エージェントと「teams」コマンドはここで許可したものだけを参照できます。勝手に送信することはなく、送信するのはあなたです。"
-    off: "オフ - エージェントと「teams」コマンドは Rusty Teams にアクセスできません"
+    off: "オフ - エージェントと「teams」コマンドは Burrow にアクセスできません"
     out_of_date: "古いバージョン - 更新"
     port: "ポート"
     port_detail: "このコンピューターからのみ接続できます"
@@ -494,7 +494,7 @@ settings:
     recent_sends: "このデバイスで最近確認なしで送信したもの"
     review_off: "オフ: エージェントがあなたとしてすぐに送信・リアクションします"
     review_on: "作成ボックスの上にカード、メッセージの下にメモが表示されます。決めるのはあなたです"
-    running: "このコンピューター上のエージェントと「teams」コマンドが Rusty Teams にアクセスできます"
+    running: "このコンピューター上のエージェントと「teams」コマンドが Burrow にアクセスできます"
     selected: "選択済み"
     server: "ローカルアクセス"
     token: "トークン"
@@ -589,8 +589,8 @@ notify:
   delivery_app: "アプリ内バナーを使用します。"
   delivery_system: "システム通知を選択しました。テストを送信してください。"
   delivery_off: "通知はオフです。テストはメッセージの規則を無視します。"
-  delivery_bundle: "システム通知にはインストール済みの Rusty Teams.app を開いてください。"
-  delivery_denied: "通知がブロックされています。システム設定 → 通知で Rusty Teams を許可してください。"
+  delivery_bundle: "システム通知にはインストール済みの Burrow.app を開いてください。"
+  delivery_denied: "通知がブロックされています。システム設定 → 通知で Burrow を許可してください。"
   delivery_accepted: "macOS が通知を受け付けました。集中モードではバナーが非表示になる場合があります。"
   delivery_error: "macOS が通知を受け付けませんでした。システム設定 → 通知を確認してください。"
   badge_test: "アプリアイコンのバッジ"
@@ -623,8 +623,8 @@ notify:
   sent_picture: "画像を送信しました"
   ends_current_call: "承諾すると現在の通話が終了します"
 install:
-  title: Rusty Teams をインストールしますか?
-  body: "Rusty Teams を %{folder} に配置して、アプリケーション メニューに追加しますか?"
+  title: Burrow をインストールしますか?
+  body: "Burrow を %{folder} に配置して、アプリケーション メニューに追加しますか?"
   move: インストール
   not_now: 後で
   dont_ask: "今後確認しない"
@@ -634,7 +634,7 @@ install:
   menu_title: アプリケーション メニュー
   installed_detail: "%{folder} にインストール済み"
   other_copy_detail: "別のビルドが %{folder} にインストールされています"
-  not_installed_detail: 未インストール。インストールすると Rusty Teams がアプリケーション メニューに追加されます
+  not_installed_detail: 未インストール。インストールすると Burrow がアプリケーション メニューに追加されます
   replace: このビルドで置き換える
   remove: 削除
   ask_on_start: 起動時にインストールを確認する
@@ -647,16 +647,16 @@ install:
   auto_updates: 更新
   auto_updates_detail: 新しいリリースを確認します。インストール済みのコピーは自動で更新され、それ以外のコピーではリリース ページが開きます
   update_available_title: 更新プログラムがあります
-  update_available_body: "Rusty Teams %{version} が利用できます。現在のバージョンは %{current} です。"
+  update_available_body: "Burrow %{version} が利用できます。現在のバージョンは %{current} です。"
   update_now: 更新
   update_downloading: "%{version} をダウンロードしています... %{percent}%"
   hide: 非表示
   update_ready_title: 更新の準備ができました
-  update_ready_body: "%{version} をダウンロードしました。更新を完了するには Rusty Teams を再起動してください。"
+  update_ready_body: "%{version} をダウンロードしました。更新を完了するには Burrow を再起動してください。"
   later: 後で
   restart_now: 今すぐ再起動
   open_release: リリースを開く
-  up_to_date: Rusty Teams は最新です
+  up_to_date: Burrow は最新です
   update_failed: "更新を確認できませんでした: %{detail}"
   download_failed: "更新をダウンロードできませんでした: %{detail}"
 calls:
@@ -1490,7 +1490,10 @@ agents:
     agents_header: エージェント
     actions_header: アクション - メニューにこの順で表示
     write_with: 文章作成に使う
-    rewrite_hint: 作成ボックスとチャット アシスタントのアイランドで書き直します。Microsoft Copilot にはライセンスが必要です。
+    rewrite_hint: 作成ボックスとチャット アシスタントのアイランドで書き直します。
+    reasoning: "推論"
+    reasoning_hint: "OpenRouter から読み込んだ、このモデルが対応するレベルです。"
+    reasoning_default: "モデルの既定値"
     answer_with: "%{name} で回答"
     new_action: 新しいアクション
     custom_agent: カスタム エージェント
@@ -1559,7 +1562,7 @@ agents:
 auth:
   sign_in: サインイン
   splash:
-    starting: Rusty Teams を起動しています
+    starting: Burrow を起動しています
     signing_in: サインインしています
     opening_browser: サインイン用にブラウザーを開いています…
     awaiting_browser: 開いたブラウザー ウィンドウで Teams にサインインしてください
@@ -2823,7 +2826,7 @@ channel_dialog:
   layout: "チャネルのレイアウト"
   posts_detail: "件名を付けて投稿し、その下で返信を読みます。"
   threads_detail: "下部で入力し、サイドパネルで返信を開きます。"
-  layout_private: "これはプライベート チャネルです。Rusty Teams では標準チャネルのみレイアウトを変更できます。"
+  layout_private: "これはプライベート チャネルです。Burrow では標準チャネルのみレイアウトを変更できます。"
   layout_read_only: "読み取り専用では変更できません。"
   layout_offline: "レイアウトを変更するには Teams に再接続してください。"
   layout_partial: "詳細は保存されました。レイアウトを確認できませんでした。再試行する前にチャネルを更新してください。"

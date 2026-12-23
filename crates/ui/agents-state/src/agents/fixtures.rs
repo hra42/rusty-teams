@@ -43,13 +43,17 @@ pub fn write_with_test_agent(own: bool, cx: &mut App) {
         base_url: "http://127.0.0.1:11434/v1".to_owned(),
         model: "demo".to_owned(),
         api_key: String::new(),
+        reasoning_effort: String::new(),
     };
     super::runs_handle(cx).unwrap().update(cx, |runs, cx| {
         runs.update_settings(
             |settings| {
                 settings.write_with = if own { agent.id.clone() } else { String::new() };
                 settings.agents.retain(|known| known.id != agent.id);
-                settings.agents.push(agent);
+                // Fork: any chat agent writes, so without an own agent there is none.
+                if own {
+                    settings.agents.push(agent);
+                }
             },
             cx,
         )

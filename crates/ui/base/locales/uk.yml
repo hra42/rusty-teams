@@ -43,7 +43,7 @@ common:
   unknown: "Невідомо"
 notice:
   generic_detail: "Щось пішло не так: %{detail}"
-  refused_org_no_sign_in: "%{name} вимагає входу, який Rusty Teams поки не може тут показати, тому відкрито вашу домашню організацію"
+  refused_org_no_sign_in: "%{name} вимагає входу, який Burrow поки не може тут показати, тому відкрито вашу домашню організацію"
   refused_org: "Вхід до %{name} не завершено, тому відкрито вашу домашню організацію. Перейдіть до %{name} ще раз, щоб повторити спробу."
   personal_status_unavailable: "Поки недоступно в особистому Teams Free: статус не змінено"
   personal_reaction_unavailable: "Поки недоступно в особистому Teams Free: реакцію не надіслано"
@@ -294,8 +294,8 @@ settings:
     os_sso: "Входити з обліковим записом Windows"
     os_sso_detail: "Вимкнено: Microsoft запитує, який обліковий запис використати. Діє з наступного входу"
     open_in_background: "Відкривати програму у фоновому режимі"
-    teams_links: "Відкривати посилання Teams у Rusty Teams"
-    teams_links_detail: "Посилання на наради й чати з інших програм відкриваються тут. Після ввімкнення відкриються параметри Windows, де потрібно вибрати Rusty Teams для посилань MSTEAMS"
+    teams_links: "Відкривати посилання Teams у Burrow"
+    teams_links_detail: "Посилання на наради й чати з інших програм відкриваються тут. Після ввімкнення відкриються параметри Windows, де потрібно вибрати Burrow для посилань MSTEAMS"
     reopen_last_view: "Відкривати там, де ви зупинилися"
     reopen_last_view_detail: "Під час запуску відкриває останній чат, канал або вигляд. Якщо вимкнено, відкривається «Чат». Діє лише для цієї організації"
     show_in_tray: Показувати значок у системному треї
@@ -399,7 +399,7 @@ settings:
     show_preview: "Показати попередній перегляд повідомлення"
     channel_mentions: "@Згадки каналу"
     everyone_mentions: "@Згадки всіх у чаті"
-    in_app_only: "Показувати сповіщення лише в Rusty Teams"
+    in_app_only: "Показувати сповіщення лише в Burrow"
     in_app_only_detail: "Картки з'являються в кутку головного вікна, без окремих вікон і без сповіщень робочого столу. Їх видно, лише поки вікно на екрані"
     personal_mentions: "Особисті @згадки"
     show_preview_detail: "Вимкнено: лише «Нове повідомлення»"
@@ -415,8 +415,8 @@ settings:
     settings_file_invalid: "Недійсне в %{path}, тому діє типове значення: %{keys}"
     settings_file_unreadable: "Не вдалося прочитати %{path}. Поки файл не виправлено, діють останні налаштування."
     color_scheme: Колірна схема
-    color_scheme_detail: Кольори для Rusty Teams
-    color_scheme_detail_custom: "Кольори для Rusty Teams. Власні схеми додайте як файли .toml у %{path}"
+    color_scheme_detail: Кольори для Burrow
+    color_scheme_detail_custom: "Кольори для Burrow. Власні схеми додайте як файли .toml у %{path}"
     theme: Тема
     theme_detail: "Тема, яка використовується для Teams"
     theme_detail_locked_light: Ця колірна схема завжди світла. Висока контрастність і далі діє
@@ -426,12 +426,12 @@ settings:
     theme_dark: Темна
     theme_high_contrast: Висока контрастність
     font: Шрифт
-    font_detail: Шрифт для Rusty Teams
+    font_detail: Шрифт для Burrow
     font_teams: Шрифт Teams
     font_system: Системний шрифт
     language:
       title: Мова
-      detail: Мова Rusty Teams та елементів керування
+      detail: Мова Burrow та елементів керування
       follow_system: Як у системі
     region:
       title: Регіон
@@ -552,7 +552,7 @@ settings:
     not_installed: "Не встановлено"
     note_direct: "Агенти й команда «teams» бачать лише те, що дозволено тут. Без перевірки вони надсилають від вашого імені."
     note_review: "Агенти й команда «teams» бачать лише те, що дозволено тут. Вони ніколи не надсилають — це робите ви."
-    off: "Вимкнено — агенти й команда «teams» не мають доступу до Rusty Teams"
+    off: "Вимкнено — агенти й команда «teams» не мають доступу до Burrow"
     out_of_date: "Застаріло — Оновити"
     port: "Порт"
     port_detail: "Підключатися може лише цей комп’ютер"
@@ -586,7 +586,7 @@ settings:
     recent_sends: "Нещодавно надіслані без перевірки на цьому пристрої"
     review_off: "Вимкнено: агенти одразу надсилають і реагують від вашого імені"
     review_on: "Картка над полем введення, примітка під повідомленням. Вирішуєте ви"
-    running: "Агенти й команда «teams» на цьому комп’ютері мають доступ до Rusty Teams"
+    running: "Агенти й команда «teams» на цьому комп’ютері мають доступ до Burrow"
     selected: "Вибрано"
     server: "Локальний доступ"
     token: "Токен"
@@ -683,8 +683,8 @@ notify:
   delivery_app: "Банери в застосунку."
   delivery_system: "Вибрано системні сповіщення. Надішліть тест."
   delivery_off: "Сповіщення вимкнено. Тест ігнорує правила повідомлень."
-  delivery_bundle: "Для системних сповіщень відкрийте інстальований Rusty Teams.app."
-  delivery_denied: "Сповіщення заблоковано. Дозвольте Rusty Teams у Системні параметри → Сповіщення."
+  delivery_bundle: "Для системних сповіщень відкрийте інстальований Burrow.app."
+  delivery_denied: "Сповіщення заблоковано. Дозвольте Burrow у Системні параметри → Сповіщення."
   delivery_accepted: "macOS прийняла сповіщення. Зосередження може приховати банери."
   delivery_error: "macOS не прийняла сповіщення. Перевірте Системні параметри → Сповіщення."
   badge_test: "Позначка на іконці"
@@ -718,8 +718,8 @@ notify:
   sent_picture: "Надіслано зображення"
   ends_current_call: "Прийняття завершить поточний виклик"
 install:
-  title: Встановити Rusty Teams?
-  body: "Розмістити Rusty Teams у %{folder} і додати до меню застосунків?"
+  title: Встановити Burrow?
+  body: "Розмістити Burrow у %{folder} і додати до меню застосунків?"
   move: Встановити
   not_now: Не зараз
   dont_ask: "Більше не питати"
@@ -729,7 +729,7 @@ install:
   menu_title: Меню застосунків
   installed_detail: "Встановлено в %{folder}"
   other_copy_detail: "У %{folder} встановлено іншу збірку"
-  not_installed_detail: Не встановлено. Встановлення додає Rusty Teams до меню застосунків
+  not_installed_detail: Не встановлено. Встановлення додає Burrow до меню застосунків
   replace: Замінити цією збіркою
   remove: Видалити
   ask_on_start: Пропонувати встановлення під час запуску
@@ -745,17 +745,17 @@ install:
   nightly_updates_detail: "Також пропонувати збірки nightly та попередні випуски"
   nightly_updates_stay_detail: "Залишатиметься на цій версії, доки не вийде новіший стабільний випуск"
   update_available_title: Доступне оновлення
-  update_available_body: "Доступна версія Rusty Teams %{version}. У вас %{current}."
+  update_available_body: "Доступна версія Burrow %{version}. У вас %{current}."
   update_now: Оновити
   update_downloading: "Завантаження %{version}... %{percent}%"
   hide: Приховати
   update_ready_title: Оновлення готове
-  update_ready_body: "%{version} завантажено. Перезапустіть Rusty Teams, щоб завершити оновлення."
-  update_ready_body_macos: "%{version} завантажено. Перезапустіть Rusty Teams, щоб завершити оновлення. Після оновлення macOS знову запитає дозволи для мікрофона, камери та екрана."
+  update_ready_body: "%{version} завантажено. Перезапустіть Burrow, щоб завершити оновлення."
+  update_ready_body_macos: "%{version} завантажено. Перезапустіть Burrow, щоб завершити оновлення. Після оновлення macOS знову запитає дозволи для мікрофона, камери та екрана."
   later: Пізніше
   restart_now: Перезапустити зараз
   open_release: Відкрити випуск
-  up_to_date: У вас найновіша версія Rusty Teams
+  up_to_date: У вас найновіша версія Burrow
   update_failed: "Не вдалося перевірити оновлення: %{detail}"
   download_failed: "Не вдалося завантажити оновлення: %{detail}"
 calls:
@@ -1708,7 +1708,10 @@ agents:
     session_folder: "Папка сеансів"
     session_folder_hint: "Папка конфігурації агента, наприклад ~/.claude-work для профілю Claude, запущеного з CLAUDE_CONFIG_DIR. ~ і відносні шляхи починаються від домашньої папки агента."
     write_with: Писати за допомогою
-    rewrite_hint: Переписування в полі введення та на острівці помічника чату. Для Microsoft Copilot потрібна ліцензія.
+    rewrite_hint: Переписування в полі введення та на острівці помічника чату.
+    reasoning: "Міркування"
+    reasoning_hint: "Рівні, які підтримує ця модель, за даними OpenRouter."
+    reasoning_default: "Типове для моделі"
     answer_with: "Відповісти за допомогою %{name}"
     new_action: Нова дія
     custom_agent: Власний агент
@@ -1777,7 +1780,7 @@ agents:
 auth:
   sign_in: Увійти
   splash:
-    starting: Запуск Rusty Teams
+    starting: Запуск Burrow
     signing_in: Вхід
     opening_browser: Відкриття браузера для входу…
     awaiting_browser: Увійдіть у Teams у вікні браузера, що відкрилося
@@ -3205,7 +3208,7 @@ channel_dialog:
   layout: "Макет каналу"
   posts_detail: "Додайте допис із темою. Відповіді з’являться під ним."
   threads_detail: "Пишіть унизу й відкривайте відповіді на бічній панелі."
-  layout_private: "Цей канал приватний. Rusty Teams змінює макет лише стандартних каналів."
+  layout_private: "Цей канал приватний. Burrow змінює макет лише стандартних каналів."
   layout_read_only: "Макет заблоковано в режимі читання."
   layout_offline: "Підключіться до Teams знову, щоб змінити макет."
   layout_partial: "Відомості збережено. Макет не підтверджено. Оновіть канал перед повторною спробою."
@@ -3921,7 +3924,7 @@ agent_api:
   not_in_contacts: "%{name} (немає у ваших контактах)"
 errors:
   app:
-    runs_without_window: "Rusty Teams працює на цьому комп'ютері без вікна. Спершу завершіть його (teams app quit), а потім запустіть знову."
+    runs_without_window: "Burrow працює на цьому комп'ютері без вікна. Спершу завершіть його (teams app quit), а потім запустіть знову."
   gifs_disabled: "GIF вимкнено організацією"
   core:
     cannot_write: "не вдалося записати файл: %{error}"
@@ -4007,7 +4010,7 @@ errors:
     delivery_failed: "не вдалося доставити: %{error}"
     exited_with_code: "завершено з кодом %{code}"
   browser:
-    no_window: "цей запуск не відкриває вікно для входу. Запустіть Rusty Teams один раз із вікном"
+    no_window: "цей запуск не відкриває вікно для входу. Запустіть Burrow один раз із вікном"
     no_browser: "немає браузера на %{endpoint}"
     chrome_not_found: "chrome не знайдено: %{error}"
     environment: "не вдалося прочитати середовище Windows: %{error}"

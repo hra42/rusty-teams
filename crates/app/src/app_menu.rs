@@ -30,7 +30,7 @@ use crate::settings_section::SettingsSection;
 use crate::views::actions::{COMPOSER_KEY_CONTEXT, PastePlainText};
 use crate::views::shortcuts::{OpenSettings, ZoomIn, ZoomOut, ZoomReset};
 
-/// "Rusty Teams Help" opens the project README.
+/// "Burrow Help" opens the project README.
 
 actions!(
     app_menu,

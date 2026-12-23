@@ -122,7 +122,8 @@ fn the_header_offers_copilot_only_when_somebody_can_answer(cx: &mut TestAppConte
                         state.copilot_licence = licence;
                         state.copilot_refused = refused;
                     });
-                    let expected = own_agent || demo || licence.unwrap_or(!refused);
+                    // Fork: the Copilot licence never counts.
+                    let expected = own_agent || demo;
                     assert_eq!(
                         chat.has_button(cx),
                         expected,
@@ -190,11 +191,14 @@ fn the_folded_header_leaves_copilot_out_of_its_menu_too(cx: &mut TestAppContext)
     );
     let label = chat.view.read_with(cx, |view, cx| view.copilot_label(cx));
     let find = crate::find_in_chat::find_in_chat();
-    for (licence, offered) in [(Some(true), true), (Some(false), false)] {
-        chat.change(cx, |state| state.copilot_licence = licence);
-        assert_eq!(chat.more_menu_has(cx, &label), offered, "{licence:?}");
-        assert!(chat.more_menu_has(cx, &find), "{licence:?}");
-    }
+    // Fork: an own agent brings the entry, not the Copilot licence.
+    chat.change(cx, |state| state.copilot_licence = Some(true));
+    assert!(!chat.more_menu_has(cx, &label));
+    assert!(chat.more_menu_has(cx, &find));
+    chat.write_with_own_agent(cx, true);
+    let label = chat.view.read_with(cx, |view, cx| view.copilot_label(cx));
+    assert!(chat.more_menu_has(cx, &label));
+    assert!(chat.more_menu_has(cx, &find));
 }
 
 #[gpui_kit::test]
